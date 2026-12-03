@@ -5,6 +5,7 @@ import type { Settings } from '../api/types'
 import { useAuth } from '../auth/useAuth'
 import { Alert, Button } from '../components/Form'
 import PhoneCard from '../components/profile/PhoneCard'
+import ReminderCard from '../components/profile/ReminderCard'
 import SettingsCard from '../components/profile/SettingsCard'
 import ThemeCard from '../components/profile/ThemeCard'
 
@@ -89,6 +90,9 @@ export default function ProfilePage() {
                 </Button>
               </div>
             </div>
+          </div>
+          <div className="col-12">
+            <ReminderCard />
           </div>
         </>
       ) : (

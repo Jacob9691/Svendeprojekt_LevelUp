@@ -131,11 +131,30 @@ Alle endpoints kan afprøves i Swagger UI eller med [LevelUp.Api.http](backend/L
 | GET / PUT | `/api/profile/settings` | Påmindelser (kanal og minutter før), tidszone og 2FA-metode |
 | POST | `/api/profile/phone` | Send SMS-kode til nyt telefonnummer |
 | POST | `/api/profile/phone/confirm` | Bekræft og gem telefonnummer |
+| GET | `/api/reminders` | De seneste påmindelser, der er sendt |
+| POST | `/api/reminders/test` | Send en testpåmindelse med det samme |
 
 Fejl returneres som ProblemDetails: `400` ved valideringsfejl, `401` ved forkert login eller manglende token,
 `403` hvis kontoen er låst eller ikke bekræftet, `404` hvis ressourcen ikke findes, `409` hvis en regel brydes
 (f.eks. for få points), og `429` ved for mange kald. Login-fejl har et `code`-felt
 (`accountNotConfirmed`, `lockedOut`, `invalidCode`, `twoFactorTokenExpired`), som frontenden kan reagere på.
+
+## Påmindelser
+
+Påmindelser sendes automatisk af en baggrundstjeneste (`Services/Reminders/ReminderBackgroundService.cs`),
+der kører, så længe API'et kører, og tjekker hvert minut:
+
+- En opgave får en påmindelse, når den ikke er gennemført, og tidspunktet "start − minutter før"
+  (fra brugerens indstillinger) er nået, men opgaven ikke er startet endnu.
+- Den sendes på e-mail og/eller SMS, alt efter hvad brugeren har slået til. E-mail kræver en bekræftet e-mail,
+  SMS et bekræftet telefonnummer.
+- Hver afsendelse gemmes i tabellen `reminder`, så den samme påmindelse ikke sendes to gange.
+  Flyttes opgaven, sendes en ny.
+- Teksten vælges tilfældigt blandt flere humoristiske beskeder (`ReminderMessages.cs`).
+
+Under udvikling ses e-mails i Mailpit (http://localhost:8025), og SMS'er skrives i API'ets log.
+Tjenesten styres af sektionen `Reminders` i `appsettings.json` (`Enabled`, `IntervalSeconds`, `FrontendUrl`).
+På profilsiden kan man se de seneste påmindelser og sende en testpåmindelse.
 
 ## Database og migrations
 

@@ -3,6 +3,7 @@ using LevelUp.Api.Common;
 using LevelUp.Api.Data;
 using LevelUp.Api.Models;
 using LevelUp.Api.Services;
+using LevelUp.Api.Services.Reminders;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
@@ -69,6 +70,16 @@ builder.Services.AddScoped<IInventoryService, InventoryService>();
 builder.Services.AddScoped<IProfileService, ProfileService>();
 builder.Services.AddScoped<IAchievementService, AchievementService>();
 builder.Services.AddScoped<IChallengeService, ChallengeService>();
+
+// Påmindelser: baggrundstjenesten tjekker hvert minut og sender e-mail/SMS – se Services/Reminders
+builder.Services.AddOptions<ReminderOptions>()
+    .Bind(builder.Configuration.GetSection(ReminderOptions.SectionName))
+    .ValidateDataAnnotations()
+    .ValidateOnStart();
+builder.Services.AddScoped<IReminderNotifier, ReminderNotifier>();
+builder.Services.AddScoped<IReminderDispatcher, ReminderDispatcher>();
+builder.Services.AddScoped<IReminderService, ReminderService>();
+builder.Services.AddHostedService<ReminderBackgroundService>();
 
 var app = builder.Build();
 

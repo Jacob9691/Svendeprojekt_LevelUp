@@ -45,3 +45,20 @@ public class SmtpOptions
 
     public string FromName { get; init; } = "LevelUp";
 }
+
+/// <summary>Indstillinger for påmindelser. Sektionen "Reminders" i appsettings.</summary>
+public class ReminderOptions
+{
+    public const string SectionName = "Reminders";
+
+    /// <summary>Slå den automatiske afsendelse fra, f.eks. under test.</summary>
+    public bool Enabled { get; init; } = true;
+
+    /// <summary>Hvor tit der tjekkes for påmindelser, der skal sendes.</summary>
+    [Range(10, 3600)]
+    public int IntervalSeconds { get; init; } = 60;
+
+    /// <summary>Adressen på frontenden, så e-mailen kan linke til ugeplanen.</summary>
+    [Required, Url]
+    public string FrontendUrl { get; init; } = "http://localhost:5173";
+}

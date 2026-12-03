@@ -208,3 +208,19 @@ export interface ProblemDetails {
   code?: string
   errors?: Record<string, string[]>
 }
+
+export type ReminderChannel = 'Email' | 'Sms'
+export type ReminderStatus = 'Pending' | 'Sent' | 'Skipped' | 'Failed'
+
+export interface Reminder {
+  id: number
+  taskId: number | null
+  /** Opgavens titel, eller "Testpåmindelse". */
+  taskTitle: string
+  /** Hvornår påmindelsen skulle sendes, lokal tid ("2026-12-03T09:30:00"). */
+  scheduledAt: string
+  channel: ReminderChannel
+  status: ReminderStatus
+  /** Hvornår den blev sendt, UTC med "Z". */
+  sentAt: string | null
+}

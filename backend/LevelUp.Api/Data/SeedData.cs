@@ -6,6 +6,7 @@ namespace LevelUp.Api.Data;
 public static class SeedData
 {
     public const string DemoEmail = "demo@levelup.local";
+    public const string DemoFriendEmail = "mia@levelup.local";
 
     /// <summary>Genstande i shoppen. Lægges ind via migrationen (HasData).</summary>
     public static readonly ShopItem[] ShopItems =
@@ -43,10 +44,12 @@ public static class SeedData
     ];
 
     /// <summary>
-    /// Opretter en bekræftet demo-bruger i Development, så API'et hurtigt kan afprøves.
-    /// Adgangskoden læses fra konfigurationen "DemoUser:Password" (user-secrets).
+    /// Opretter en bekræftet demo-bruger i Development, så API'et hurtigt kan afprøves, og en demo-ven (Mia)
+    /// med en ugeplan, så vennefunktionen kan ses med det samme.
+    /// Adgangskoden læses fra konfigurationen "DemoUser:Password" (user-secrets) og bruges til begge.
     /// </summary>
-    public static async Task SeedDevelopmentDataAsync(UserManager<AppUser> userManager, IConfiguration configuration)
+    public static async Task SeedDevelopmentDataAsync(
+        AppDbContext db, UserManager<AppUser> userManager, IConfiguration configuration)
     {
         var password = configuration["DemoUser:Password"];
 
@@ -66,6 +69,7 @@ public static class SeedData
                 await userManager.AddPasswordAsync(existing, password);
             }
 
+            await SeedDemoFriendAsync(db, userManager, existing, password);
             return;
         }
 
@@ -89,5 +93,85 @@ public static class SeedData
             throw new InvalidOperationException(
                 "Kunne ikke oprette demo-bruger: " + string.Join(", ", result.Errors.Select(e => e.Description)));
         }
+
+        await SeedDemoFriendAsync(db, userManager, user, password);
+    }
+
+    /// <summary>
+    /// Opretter Mia, som er ven med demo-brugeren og har faste opgaver i denne og de næste tre uger.
+    /// Sker kun én gang – findes Mia, røres hun ikke.
+    /// </summary>
+    private static async Task SeedDemoFriendAsync(
+        AppDbContext db, UserManager<AppUser> userManager, AppUser demoUser, string password)
+    {
+        if (await userManager.FindByEmailAsync(DemoFriendEmail) is not null)
+        {
+            return;
+        }
+
+        var mia = new AppUser
+        {
+            UserName = DemoFriendEmail,
+            Email = DemoFriendEmail,
+            EmailConfirmed = true,
+            TwoFactorEnabled = true,
+            DisplayName = "Mia",
+            TotalXp = 450,
+            CoinBalance = 60,
+            OnboardingCompletedAt = DateTime.UtcNow,
+            Settings = new UserSettings(),
+            Character = new UserCharacter { CharacterName = "Mias helt" },
+        };
+
+        var result = await userManager.CreateAsync(mia, password);
+
+        if (!result.Succeeded)
+        {
+            throw new InvalidOperationException(
+                "Kunne ikke oprette demo-ven: " + string.Join(", ", result.Errors.Select(e => e.Description)));
+        }
+
+        db.Friendships.Add(new Friendship
+        {
+            RequesterId = mia.Id,
+            AddresseeId = demoUser.Id,
+            Status = FriendshipStatus.Accepted,
+            AcceptedAt = DateTime.UtcNow,
+        });
+
+        // Opgaverne er lokale tidspunkter ligesom brugernes egne. Dem der er overstået, er gennemført
+        (string Title, DayOfWeek[] Days, TimeOnly Start, int Minutes)[] plan =
+        [
+            ("Løbetur", [DayOfWeek.Monday, DayOfWeek.Wednesday, DayOfWeek.Friday], new TimeOnly(7, 0), 30),
+            ("Læs 20 sider", [DayOfWeek.Tuesday, DayOfWeek.Thursday], new TimeOnly(20, 0), 30),
+            ("Yoga", [DayOfWeek.Saturday], new TimeOnly(10, 0), 45),
+            ("Ring til mormor", [DayOfWeek.Sunday], new TimeOnly(16, 0), 20),
+        ];
+
+        var now = DateTime.Now;
+        var monday = DateOnly.FromDateTime(now).AddDays(-(((int)now.DayOfWeek + 6) % 7));
+
+        for (var day = 0; day < 4 * 7; day++)
+        {
+            var date = monday.AddDays(day);
+
+            foreach (var (title, days, start, minutes) in plan.Where(p => p.Days.Contains(date.DayOfWeek)))
+            {
+                var scheduledStart = date.ToDateTime(start);
+                var done = scheduledStart < now;
+
+                db.Tasks.Add(new TaskItem
+                {
+                    UserId = mia.Id,
+                    Title = title,
+                    ScheduledStart = scheduledStart,
+                    ScheduledEnd = scheduledStart.AddMinutes(minutes),
+                    Status = done ? TaskItemStatus.Completed : TaskItemStatus.Pending,
+                    CompletedAt = done ? scheduledStart.AddMinutes(minutes).ToUniversalTime() : null,
+                });
+            }
+        }
+
+        await db.SaveChangesAsync();
     }
 }

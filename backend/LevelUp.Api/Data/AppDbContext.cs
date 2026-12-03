@@ -28,6 +28,7 @@ public partial class AppDbContext(DbContextOptions<AppDbContext> options)
     public DbSet<UserAchievement> UserAchievements => Set<UserAchievement>();
     public DbSet<Challenge> Challenges => Set<Challenge>();
     public DbSet<UserChallenge> UserChallenges => Set<UserChallenge>();
+    public DbSet<Friendship> Friendships => Set<Friendship>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -188,6 +189,26 @@ public partial class AppDbContext(DbContextOptions<AppDbContext> options)
             // En udfordring kan kun tages én gang pr. bruger
             userChallenge.HasIndex(c => new { c.UserId, c.ChallengeId }).IsUnique();
             userChallenge.HasIndex(c => new { c.UserId, c.SeriesId });
+        });
+
+        modelBuilder.Entity<Friendship>(friendship =>
+        {
+            friendship.Property(f => f.Status).HasConversion<string>().HasMaxLength(20);
+            friendship.Property(f => f.CreatedAt).HasDefaultValueSql(UtcNowSql);
+
+            friendship.HasOne(f => f.Requester)
+                .WithMany()
+                .HasForeignKey(f => f.RequesterId);
+
+            // SQL Server tillader ikke to cascade-veje fra app_user til friendship, så kun den ene sletter med
+            friendship.HasOne(f => f.Addressee)
+                .WithMany()
+                .HasForeignKey(f => f.AddresseeId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            // Ét venskab pr. par. Den omvendte retning tjekkes i FriendService
+            friendship.HasIndex(f => new { f.RequesterId, f.AddresseeId }).IsUnique();
+            friendship.HasIndex(f => f.AddresseeId);
         });
 
         ApplySnakeCaseNames(modelBuilder);

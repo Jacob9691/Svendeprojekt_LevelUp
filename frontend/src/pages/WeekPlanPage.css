@@ -5,3 +5,13 @@
   --fc-classic-muted-foreground: var(--bs-secondary-color);
   --fc-classic-border: var(--bs-border-color);
 }
+
+/* Venners opgaver: lidt gennemsigtige, så ens egne opgaver står tydeligst */
+.levelup-calendar .friend-event {
+  opacity: 0.85;
+  cursor: default;
+}
+
+.levelup-calendar .friend-event-done {
+  opacity: 0.5;
+}

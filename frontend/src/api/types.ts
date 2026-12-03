@@ -256,3 +256,37 @@ export interface OnboardingResponse {
   tasksCreated: number
   firstTaskStart: string | null
 }
+
+// Venner
+
+export interface Friend {
+  userId: number
+  displayName: string
+  email: string
+  level: number
+  friendsSince: string
+}
+
+export interface FriendRequest {
+  id: number
+  userId: number
+  displayName: string
+  email: string
+  createdAt: string
+}
+
+export interface FriendsOverview {
+  friends: Friend[]
+  incoming: FriendRequest[]
+  outgoing: FriendRequest[]
+}
+
+/** En opgave i en vens ugeplan. Venner ser ikke beskrivelsen. */
+export interface FriendTask {
+  id: number
+  userId: number
+  title: string
+  scheduledStart: string
+  scheduledEnd: string | null
+  status: TaskStatus
+}

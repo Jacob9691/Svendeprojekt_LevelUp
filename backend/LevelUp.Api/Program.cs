@@ -71,6 +71,7 @@ builder.Services.AddScoped<IProfileService, ProfileService>();
 builder.Services.AddScoped<IAchievementService, AchievementService>();
 builder.Services.AddScoped<IChallengeService, ChallengeService>();
 builder.Services.AddScoped<IOnboardingService, OnboardingService>();
+builder.Services.AddScoped<IFriendService, FriendService>();
 
 // Påmindelser: baggrundstjenesten tjekker hvert minut og sender e-mail/SMS – se Services/Reminders
 builder.Services.AddOptions<ReminderOptions>()
@@ -103,6 +104,7 @@ if (app.Environment.IsDevelopment())
     var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
     await db.Database.MigrateAsync();
     await SeedData.SeedDevelopmentDataAsync(
+        db,
         scope.ServiceProvider.GetRequiredService<UserManager<AppUser>>(),
         app.Configuration);
 }

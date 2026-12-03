@@ -5,6 +5,7 @@ import AuthLayout from './layouts/AuthLayout'
 import CharacterPage from './pages/CharacterPage'
 import ConfirmAccountPage from './pages/ConfirmAccountPage'
 import DashboardPage from './pages/DashboardPage'
+import FriendsPage from './pages/FriendsPage'
 import GoalsPage from './pages/GoalsPage'
 import LoginPage from './pages/LoginPage'
 import NotFoundPage from './pages/NotFoundPage'
@@ -25,6 +26,7 @@ export default function App() {
           <Route path="goals" element={<GoalsPage />} />
           <Route path="shop" element={<ShopPage />} />
           <Route path="character" element={<CharacterPage />} />
+          <Route path="friends" element={<FriendsPage />} />
           <Route path="profile" element={<ProfilePage />} />
         </Route>
 

@@ -9,5 +9,6 @@ export const navItems: NavItem[] = [
   { to: '/goals', label: 'Mål' },
   { to: '/shop', label: 'Shop' },
   { to: '/character', label: 'Karakter' },
+  { to: '/friends', label: 'Venner' },
   { to: '/profile', label: 'Profil' },
 ]

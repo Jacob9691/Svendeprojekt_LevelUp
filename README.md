@@ -39,7 +39,8 @@ Krav: .NET 10 SDK, Node.js 22+ og Docker Desktop.
    dotnet user-secrets set "Jwt:SigningKey" "<tilfældig tekst på mindst 32 tegn>" --project backend/LevelUp.Api
    ```
 
-   Valgfrit – opretter en bekræftet demo-bruger (`demo@levelup.local`) med denne adgangskode:
+   Valgfrit – opretter en bekræftet demo-bruger (`demo@levelup.local`) og demo-vennen Mia (`mia@levelup.local`,
+   med en ugeplan for de næste uger) med denne adgangskode:
 
    ```bash
    dotnet user-secrets set "DemoUser:Password" "<adgangskode>" --project backend/LevelUp.Api
@@ -75,7 +76,7 @@ Login i frontenden (`frontend/src/auth`):
 - axios sender tokenet med på alle kald (`api/client.ts`). Svarer API'et `401` på et kald med token, logges brugeren ud.
 - `RequireAuth` sender brugere uden login til `/login` og tilbage til den side, de prøvede at åbne, efter login.
 - Sider: `/register` → `/confirm` (kode) → `/login` (adgangskode, derefter engangskode).
-  Adresserne er på engelsk (`/week-plan`, `/goals`, `/character`, `/profile`), titlerne på siderne er på dansk.
+  Adresserne er på engelsk (`/week-plan`, `/goals`, `/character`, `/friends`, `/profile`), titlerne på siderne er på dansk.
 
 Ikoner kommer fra [game-icons.net](https://game-icons.net) (CC BY 3.0). SVG-filerne lægges i
 `frontend/src/assets/icons`, og hvilket ikon der bruges hvor, står i `frontend/src/utils/icons.ts`.
@@ -137,6 +138,12 @@ Alle endpoints kan afprøves i Swagger UI eller med [LevelUp.Api.http](backend/L
 | POST | `/api/onboarding/skip` | Spring onboarding over |
 | GET | `/api/reminders` | De seneste påmindelser, der er sendt |
 | POST | `/api/reminders/test` | Send en testpåmindelse med det samme |
+| GET | `/api/friends` | Venner, modtagne og sendte venneanmodninger |
+| POST | `/api/friends/requests` | Send venneanmodning til en e-mail |
+| POST | `/api/friends/requests/{id}/accept` | Accepter en venneanmodning |
+| DELETE | `/api/friends/requests/{id}` | Afvis en modtaget eller træk en sendt anmodning tilbage |
+| DELETE | `/api/friends/{userId}` | Fjern en ven |
+| GET | `/api/friends/tasks?from=&to=&userIds=` | Opgaver for de valgte venner i perioden (højst 42 dage) |
 
 Fejl returneres som ProblemDetails: `400` ved valideringsfejl, `401` ved forkert login eller manglende token,
 `403` hvis kontoen er låst eller ikke bekræftet, `404` hvis ressourcen ikke findes, `409` hvis en regel brydes
@@ -167,6 +174,20 @@ der kører, så længe API'et kører, og tjekker hvert minut:
 Under udvikling ses både e-mails og SMS'er i Mailpit (http://localhost:8025).
 Tjenesten styres af sektionen `Reminders` i `appsettings.json` (`Enabled`, `IntervalSeconds`, `FrontendUrl`).
 På profilsiden kan man se de seneste påmindelser og sende en testpåmindelse.
+
+## Venner
+
+På siden **Venner** (`/friends`) sender man en venneanmodning til en anden brugers e-mail. Når den er accepteret,
+kan begge se hinandens ugeplaner. Har den anden allerede sendt en anmodning, bliver man venner med det samme.
+
+I ugeplanen er der en liste over venner, hvor man sætter flueben ved dem, hvis opgaver skal vises oven i ens egne.
+Hver ven får sin egen farve, og navnet står foran opgaven. Venners opgaver kan ikke flyttes eller åbnes, og gennemførte
+opgaver er nedtonede med ✓. Valget huskes i browseren.
+
+- Venskaber ligger i tabellen `friendship` (`requester_id`, `addressee_id`, `status` = `Pending`/`Accepted`).
+- Venner ser kun titel, tidspunkt og status – ikke beskrivelsen.
+- `GET /api/friends/tasks` returnerer kun opgaver fra brugere, der faktisk er venner. Andre id'er ignoreres.
+- `POST /api/friends/requests` har samme kaldsbegrænsning som login, så man ikke kan gætte e-mails.
 
 ## Database og migrations
 

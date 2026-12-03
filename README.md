@@ -27,6 +27,7 @@ Krav: .NET 10 SDK, Node.js 22+ og Docker Desktop.
    Data gemmes i Docker-volumen `levelup-sqldata` og overlever genstart.
 
    Mailpit fanger alle e-mails API'et sender (bekræftelses- og loginkoder). Læs dem på **http://localhost:8025**.
+   Under udvikling havner SMS'er også i Mailpit, mærket med tagget **SMS** (klik på tagget, eller søg `tag:SMS`).
 
 3. Gem hemmelighederne i user-secrets. De ligger uden for repoet:
 
@@ -97,7 +98,8 @@ Beskyttelse:
 - Efter 5 forkerte forsøg (adgangskode eller kode) låses kontoen i 5 minutter.
 - `/api/auth/*` er begrænset til 10 kald pr. minut pr. IP-adresse (60 i Development).
 - Hver service filtrerer på bruger-id'et fra tokenet, så brugere kun kan se og ændre egne data.
-- SMS sendes endnu ikke rigtigt – koden skrives i API'ets log (`LoggingSmsSender`).
+- Der er ingen rigtig SMS-udbyder. Under udvikling sendes SMS'er til Mailpit som mails med tagget SMS
+  (`MailpitSmsSender`, slås til med `Sms:SendToMailpit`). Ellers skrives de i API'ets log (`LoggingSmsSender`).
 
 ## API-endpoints
 
@@ -162,7 +164,7 @@ der kører, så længe API'et kører, og tjekker hvert minut:
   Flyttes opgaven, sendes en ny.
 - Teksten vælges tilfældigt blandt flere humoristiske beskeder (`ReminderMessages.cs`).
 
-Under udvikling ses e-mails i Mailpit (http://localhost:8025), og SMS'er skrives i API'ets log.
+Under udvikling ses både e-mails og SMS'er i Mailpit (http://localhost:8025).
 Tjenesten styres af sektionen `Reminders` i `appsettings.json` (`Enabled`, `IntervalSeconds`, `FrontendUrl`).
 På profilsiden kan man se de seneste påmindelser og sende en testpåmindelse.
 

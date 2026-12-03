@@ -103,7 +103,15 @@ public static class AuthSetup
         services.AddScoped<IAuthService, AuthService>();
 
         services.AddTransient<IEmailSender, SmtpEmailSender>();
-        services.AddTransient<ISmsSender, LoggingSmsSender>();
+        // Der er ingen rigtig SMS-udbyder. Under udvikling sendes SMS'er til Mailpit, ellers skrives de i loggen.
+        if (configuration.GetValue<bool>("Sms:SendToMailpit"))
+        {
+            services.AddTransient<ISmsSender, MailpitSmsSender>();
+        }
+        else
+        {
+            services.AddTransient<ISmsSender, LoggingSmsSender>();
+        }
         services.AddTransient<IVerificationCodeSender, VerificationCodeSender>();
 
         return services;

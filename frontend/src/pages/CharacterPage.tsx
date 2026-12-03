@@ -5,7 +5,6 @@ import { equipItem, getInventory, unequipItem } from '../api/inventory'
 import type { InventoryItem } from '../api/types'
 import { useAuth } from '../auth/useAuth'
 import { Alert, Button } from '../components/Form'
-import GameIcon from '../components/GameIcon'
 import { categories, categoryInfo } from '../utils/categories'
 
 export default function CharacterPage() {
@@ -26,7 +25,7 @@ export default function CharacterPage() {
 
     try {
       await (item.isEquipped ? unequipItem(item.id) : equipItem(item.id))
-      // Hent hele inventaret igen – backend tager andre genstande i samme kategori af
+      // Hent hele inventaret igen, backend tager andre genstande i samme kategori af
       setInventory(await getInventory())
     } catch (err) {
       setError(getErrorMessage(err))
@@ -46,7 +45,9 @@ export default function CharacterPage() {
       <div className="col-lg-4">
         <div className="card h-100">
           <div className="card-body text-center">
-            <GameIcon name="character" className="display-1 mb-2" />
+            <div className="display-1" aria-hidden="true">
+              🧙
+            </div>
             <h2 className="h5 mb-1">{profile?.displayName}</h2>
             {profile && <span className="badge text-bg-primary">Level {profile.level}</span>}
           </div>
@@ -60,7 +61,7 @@ export default function CharacterPage() {
                   <span className="text-body-secondary">{info.slot}</span>
                   {item ? (
                     <span>
-                      <GameIcon name={info.icon} /> {item.name}
+                      <span aria-hidden="true">{info.icon}</span> {item.name}
                     </span>
                   ) : (
                     <span className="text-body-secondary small">Intet</span>
@@ -96,7 +97,9 @@ export default function CharacterPage() {
 
                 return (
                   <li key={item.id} className="list-group-item d-flex align-items-center gap-3">
-                    <GameIcon name={info.icon} className="fs-3 flex-shrink-0" />
+                    <span className="fs-3" aria-hidden="true">
+                      {info.icon}
+                    </span>
                     <div className="me-auto">
                       <div className="fw-semibold">
                         {item.name}

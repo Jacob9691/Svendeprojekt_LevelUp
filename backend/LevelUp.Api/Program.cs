@@ -95,9 +95,15 @@ if (app.Environment.IsDevelopment())
         app.Configuration);
 }
 
-app.UseHttpsRedirection();
-
+// CORS først, så browserens preflight (OPTIONS) altid besvares og aldrig omdirigeres
 app.UseCors(FrontendCorsPolicy);
+
+// Kun uden for Development: frontenden kalder http://localhost:5105, og kører API'et med https-profilen,
+// ville alle kald ellers blive sendt videre til https, hvilket browseren afviser for CORS-kald.
+if (!app.Environment.IsDevelopment())
+{
+    app.UseHttpsRedirection();
+}
 
 app.UseRateLimiter();
 

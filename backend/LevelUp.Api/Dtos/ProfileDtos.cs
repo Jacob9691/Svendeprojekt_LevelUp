@@ -15,7 +15,8 @@ public record ProfileDto(
     int CoinBalance,
     int CompletedTasks,
     int InventoryCount,
-    DateTime CreatedAt);
+    DateTime CreatedAt,
+    bool OnboardingCompleted);
 
 public class UpdateProfileRequest
 {

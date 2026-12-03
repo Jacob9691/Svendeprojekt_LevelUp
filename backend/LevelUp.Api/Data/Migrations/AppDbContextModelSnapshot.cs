@@ -201,6 +201,10 @@ namespace LevelUp.Api.Data.Migrations
                         .HasColumnType("nvarchar(256)")
                         .HasColumnName("normalized_user_name");
 
+                    b.Property<DateTime?>("OnboardingCompletedAt")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("onboarding_completed_at");
+
                     b.Property<string>("PasswordHash")
                         .HasMaxLength(255)
                         .HasColumnType("nvarchar(255)")

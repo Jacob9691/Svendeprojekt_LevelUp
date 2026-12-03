@@ -2,15 +2,8 @@ import { useState, type FormEvent } from 'react'
 import { getErrorMessage } from '../../api/errors'
 import { updateSettings } from '../../api/profile'
 import type { Settings, TwoFactorMethod } from '../../api/types'
+import { reminderOptions } from '../../utils/reminders'
 import { Alert, Button, RadioGroup, SelectField, SwitchField } from '../Form'
-
-const reminderOptions = [
-  { value: '15', label: '15 minutter før' },
-  { value: '30', label: '30 minutter før' },
-  { value: '60', label: '1 time før' },
-  { value: '120', label: '2 timer før' },
-  { value: '1440', label: '1 dag før' },
-]
 
 interface SettingsCardProps {
   settings: Settings

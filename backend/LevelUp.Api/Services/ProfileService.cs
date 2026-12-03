@@ -164,6 +164,7 @@ public class ProfileService(
             user.CoinBalance,
             completedTasks,
             inventoryCount,
-            user.CreatedAt);
+            user.CreatedAt,
+            user.OnboardingCompletedAt is not null);
     }
 }

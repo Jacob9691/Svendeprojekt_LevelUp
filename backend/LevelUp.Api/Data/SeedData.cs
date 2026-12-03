@@ -76,6 +76,7 @@ public static class SeedData
             EmailConfirmed = true,
             TwoFactorEnabled = true,
             DisplayName = "Demo",
+            OnboardingCompletedAt = DateTime.UtcNow,
             CoinBalance = 100,
             Settings = new UserSettings(),
             Character = new UserCharacter { CharacterName = "Demo-helten" },

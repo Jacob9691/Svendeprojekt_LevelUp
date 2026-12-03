@@ -31,6 +31,16 @@ export const iconRegistry = {
   itemsBought: { file: 'shopping-bag', fallback: '🛍️', colors: true },
   challengesCompleted: { file: 'stairs-goal', fallback: '🏁', colors: true },
   trophy: { file: 'achievement', fallback: '🏆', colors: true },
+
+  // Onboarding: de områder brugeren kan vælge at fokusere på
+  areaExercise: { file: 'running-shoe', fallback: '🏃' },
+  areaLearning: { file: 'book-cover', fallback: '📚' },
+  areaRoutine: { file: 'sunrise', fallback: '🌅' },
+  areaHome: { file: 'house', fallback: '🏠' },
+  areaWork: { file: 'laptop', fallback: '💻' },
+  areaMind: { file: 'meditation', fallback: '🧘' },
+  areaHobby: { file: 'paint-brush', fallback: '🎨' },
+  areaSocial: { file: 'conversation', fallback: '💬' },
 } satisfies Record<string, IconDefinition>
 
 export type IconName = keyof typeof iconRegistry

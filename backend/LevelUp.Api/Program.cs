@@ -70,6 +70,7 @@ builder.Services.AddScoped<IInventoryService, InventoryService>();
 builder.Services.AddScoped<IProfileService, ProfileService>();
 builder.Services.AddScoped<IAchievementService, AchievementService>();
 builder.Services.AddScoped<IChallengeService, ChallengeService>();
+builder.Services.AddScoped<IOnboardingService, OnboardingService>();
 
 // Påmindelser: baggrundstjenesten tjekker hvert minut og sender e-mail/SMS – se Services/Reminders
 builder.Services.AddOptions<ReminderOptions>()

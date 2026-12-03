@@ -63,6 +63,8 @@ export interface Profile {
   completedTasks: number
   inventoryCount: number
   createdAt: string
+  /** False for nye brugere – de sendes til onboarding (/welcome). */
+  onboardingCompleted: boolean
 }
 
 export interface Settings {
@@ -223,4 +225,34 @@ export interface Reminder {
   status: ReminderStatus
   /** Hvornår den blev sendt, UTC med "Z". */
   sentAt: string | null
+}
+
+export type DayOfWeek = 'Monday' | 'Tuesday' | 'Wednesday' | 'Thursday' | 'Friday' | 'Saturday' | 'Sunday'
+
+/** En opgave der gentages på de valgte ugedage. startTime er "HH:mm:ss". */
+export interface OnboardingTask {
+  title: string
+  days: DayOfWeek[]
+  startTime: string
+  durationMinutes: number
+}
+
+export interface Availability {
+  day: DayOfWeek
+  startTime: string
+  endTime: string
+}
+
+export interface OnboardingRequest {
+  tasks: OnboardingTask[]
+  availability: Availability[]
+  weeks: number
+  emailReminders: boolean
+  smsReminders: boolean
+  reminderMinutesBefore: number
+}
+
+export interface OnboardingResponse {
+  tasksCreated: number
+  firstTaskStart: string | null
 }

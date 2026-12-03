@@ -15,9 +15,10 @@ import '@fullcalendar/react/themes/classic/palette.css'
 import '@fullcalendar/react/themes/classic/theme.css'
 import timeGridPlugin from '@fullcalendar/react/timegrid'
 import { useCallback, useRef, useState } from 'react'
+import { Link, useLocation } from 'react-router-dom'
 import { getErrorMessage } from '../api/errors'
 import { getTasks, updateTask } from '../api/tasks'
-import type { CompleteTaskResponse, TaskItem } from '../api/types'
+import type { CompleteTaskResponse, OnboardingResponse, TaskItem } from '../api/types'
 import { useAuth } from '../auth/useAuth'
 import { Alert } from '../components/Form'
 import TaskModal, { type TaskModalMode } from '../components/TaskModal'
@@ -58,6 +59,16 @@ export default function WeekPlanPage() {
   const [modal, setModal] = useState<TaskModalMode | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [reward, setReward] = useState<string | null>(null)
+
+  // Kommer man direkte fra onboarding, vises hvor mange opgaver der er lagt ind
+  const onboarding = (useLocation().state as { onboarding?: OnboardingResponse } | null)?.onboarding
+  const [welcome, setWelcome] = useState(
+    onboarding
+      ? onboarding.tasksCreated > 0
+        ? `Din ugeplan er klar! Vi har lagt ${onboarding.tasksCreated} opgaver i din kalender. Tryk på en opgave, når du har gjort den, og optjen XP.`
+        : 'Velkommen! Din kalender er tom – træk i den for at lave din første opgave.'
+      : null,
+  )
 
   // Henter opgaverne for den uge/dag kalenderen viser. useCallback så kalenderen ikke henter igen ved hver render.
   const loadEvents = useCallback(async (info: EventSourceFuncInfo): Promise<EventInput[]> => {
@@ -117,12 +128,24 @@ export default function WeekPlanPage() {
     <>
       <div className="d-flex justify-content-between align-items-center gap-3 mb-3">
         <p className="text-body-secondary mb-0">Træk i kalenderen eller tryk på en opgave for at redigere den.</p>
-        <button type="button" className="btn btn-primary text-nowrap" onClick={openNewTask}>
-          Ny opgave
-        </button>
+        <div className="d-flex flex-wrap justify-content-end gap-2">
+          {/* Samme guide som nye brugere får – lægger flere opgaver ind ud fra mål og tid */}
+          <Link to="/welcome" className="btn btn-outline-primary text-nowrap">
+            Hjælp til ugeplanen
+          </Link>
+          <button type="button" className="btn btn-primary text-nowrap" onClick={openNewTask}>
+            Ny opgave
+          </button>
+        </div>
       </div>
 
       {error && <Alert>{error}</Alert>}
+      {welcome && (
+        <div className="alert alert-success alert-dismissible py-2" role="status">
+          {welcome}
+          <button type="button" className="btn-close py-2" aria-label="Luk" onClick={() => setWelcome(null)} />
+        </div>
+      )}
       {reward && (
         <div className="alert alert-success alert-dismissible py-2" role="status">
           {reward}

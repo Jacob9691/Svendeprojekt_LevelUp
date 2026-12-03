@@ -131,6 +131,8 @@ Alle endpoints kan afprøves i Swagger UI eller med [LevelUp.Api.http](backend/L
 | GET / PUT | `/api/profile/settings` | Påmindelser (kanal og minutter før), tidszone og 2FA-metode |
 | POST | `/api/profile/phone` | Send SMS-kode til nyt telefonnummer |
 | POST | `/api/profile/phone/confirm` | Bekræft og gem telefonnummer |
+| POST | `/api/onboarding` | Gem valg fra onboarding og læg opgaverne i kalenderen |
+| POST | `/api/onboarding/skip` | Spring onboarding over |
 | GET | `/api/reminders` | De seneste påmindelser, der er sendt |
 | POST | `/api/reminders/test` | Send en testpåmindelse med det samme |
 
@@ -138,6 +140,14 @@ Fejl returneres som ProblemDetails: `400` ved valideringsfejl, `401` ved forkert
 `403` hvis kontoen er låst eller ikke bekræftet, `404` hvis ressourcen ikke findes, `409` hvis en regel brydes
 (f.eks. for få points), og `429` ved for mange kald. Login-fejl har et `code`-felt
 (`accountNotConfirmed`, `lockedOut`, `invalidCode`, `twoFactorTokenExpired`), som frontenden kan reagere på.
+
+## Onboarding
+
+Nye brugere sendes til `/welcome`, indtil de har sat deres ugeplan op (`app_user.onboarding_completed_at`).
+Guiden har fire trin: vælg områder (motion, læsning, hjem …) → hvornår man har tid → tilpas forslag til
+opgaver eller tilføj egne → påmindelser og antal uger. Til sidst opretter `POST /api/onboarding` opgaverne som
+gentagende serier på de valgte ugedage, gemmer tidsrummene i `weekly_availability` og påmindelserne i
+`user_settings`. Forslagene ligger i `frontend/src/utils/onboarding.ts`. Guiden kan åbnes igen med knappen "Hjælp til ugeplanen" i ugeplanen.
 
 ## Påmindelser
 

@@ -13,6 +13,9 @@ public class AppUser : IdentityUser<int>
     public int CoinBalance { get; set; }
     public DateTime CreatedAt { get; set; }
 
+    /// <summary>Hvornår brugeren har gennemført (eller sprunget) onboarding over. Null = nye brugere sendes dertil.</summary>
+    public DateTime? OnboardingCompletedAt { get; set; }
+
     /// <summary>Hvordan brugeren modtager engangskoden ved login.</summary>
     public TwoFactorMethod TwoFactorMethod { get; set; } = TwoFactorMethod.Email;
 

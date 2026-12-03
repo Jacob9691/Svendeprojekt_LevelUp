@@ -28,9 +28,8 @@ export default function App() {
           <Route path="profile" element={<ProfilePage />} />
         </Route>
 
-        <Route element={<AuthLayout />}>
-          <Route path="welcome" element={<WelcomePage />} />
-        </Route>
+        {/* Onboarding har sit eget, bredere layout uden menu */}
+        <Route path="welcome" element={<WelcomePage />} />
       </Route>
 
       {/* Kun for brugere der ikke er logget ind */}

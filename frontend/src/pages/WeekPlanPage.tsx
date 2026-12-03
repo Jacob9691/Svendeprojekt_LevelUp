@@ -23,10 +23,11 @@ import type { CompleteTaskResponse, Friend, FriendTask, OnboardingResponse, Task
 import { useAuth } from '../auth/useAuth'
 import { Alert } from '../components/Form'
 import FriendOverlayCard from '../components/FriendOverlayCard'
+import RewardText from '../components/RewardText'
 import TaskModal, { type TaskModalMode } from '../components/TaskModal'
 import { addMinutes, toLocalIso } from '../utils/dates'
 import { friendColor, friendTextColor, getSelectedFriends, setSelectedFriends } from '../utils/friends'
-import { rewardMessage } from '../utils/rewards'
+import { rewardMessage, type RewardPart } from '../utils/rewards'
 import './WeekPlanPage.css'
 
 const TASK_COLOR = '#0d6efd' // Bootstrap "primary"
@@ -55,7 +56,8 @@ function toFriendEvent(task: FriendTask, friend: Friend, index: number): EventIn
 
   return {
     id: `friend-${task.id}`,
-    title: `${completed ? '✓ ' : ''}${friend.displayName}: ${task.title}`,
+    // Gennemførte opgaver vises nedtonede (se WeekPlanPage.css)
+    title: `${friend.displayName}: ${task.title}`,
     start: task.scheduledStart,
     ...(task.scheduledEnd && { end: task.scheduledEnd }),
     // FullCalendar 7 bruger "color" til baggrund og kant og "contrastColor" til teksten
@@ -80,7 +82,7 @@ export default function WeekPlanPage() {
   const userId = profile?.id
   const [modal, setModal] = useState<TaskModalMode | null>(null)
   const [error, setError] = useState<string | null>(null)
-  const [reward, setReward] = useState<string | null>(null)
+  const [reward, setReward] = useState<RewardPart[] | null>(null)
 
   // Venner og hvem af dem, hvis opgaver vises oven i ens egne. Valget huskes i browseren
   const [friends, setFriends] = useState<Friend[] | null>(null)
@@ -231,7 +233,7 @@ export default function WeekPlanPage() {
       )}
       {reward && (
         <div className="alert alert-success alert-dismissible py-2" role="status">
-          {reward}
+          <RewardText parts={reward} />
           <button type="button" className="btn-close py-2" aria-label="Luk" onClick={() => setReward(null)} />
         </div>
       )}

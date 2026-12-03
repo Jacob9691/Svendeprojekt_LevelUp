@@ -35,7 +35,7 @@ public static class ReminderMessages
         string.Format(Pick(Templates), displayName, taskTitle, DescribeStart(start, now), Rewards.TaskXp);
 
     public static string EmailSubject(string taskTitle, DateTime start, DateTime now) =>
-        $"⏰ \"{taskTitle}\" starter {DescribeStart(start, now)}";
+        $"Påmindelse: \"{taskTitle}\" starter {DescribeStart(start, now)}";
 
     public static string EmailBody(string text, string weekPlanUrl) =>
         $"{text}\n\nSe din ugeplan: {weekPlanUrl}\n\n{Pick(SignOffs)}\n\n" +

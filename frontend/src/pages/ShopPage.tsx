@@ -6,8 +6,9 @@ import type { ShopItem } from '../api/types'
 import { useAuth } from '../auth/useAuth'
 import { Alert, Button } from '../components/Form'
 import GameIcon from '../components/GameIcon'
+import RewardText from '../components/RewardText'
 import { categoryInfo } from '../utils/categories'
-import { achievementsMessage } from '../utils/rewards'
+import { achievementsMessage, type RewardPart } from '../utils/rewards'
 
 /** Grupperer genstandene efter kategori i den rækkefølge API'et sender dem. */
 function groupByCategory(items: ShopItem[]): [string, ShopItem[]][] {
@@ -24,7 +25,7 @@ export default function ShopPage() {
   const [confirmId, setConfirmId] = useState<number | null>(null)
   const [buyingId, setBuyingId] = useState<number | null>(null)
   const [error, setError] = useState<string | null>(null)
-  const [success, setSuccess] = useState<string | null>(null)
+  const [success, setSuccess] = useState<RewardPart[] | null>(null)
 
   useEffect(() => {
     getShopItems()
@@ -42,7 +43,8 @@ export default function ShopPage() {
     try {
       const result = await purchaseItem(item.id)
       setItems((current) => current?.map((i) => (i.id === item.id ? { ...i, owned: true } : i)) ?? null)
-      setSuccess(`Du har købt ${item.name}! ${achievementsMessage(result.unlockedAchievements)}`)
+      const achievements = achievementsMessage(result.unlockedAchievements)
+      setSuccess([{ text: `Du har købt ${item.name}!` }, ...(achievements ? [achievements] : [])])
       await refreshProfile()
     } catch (err) {
       setError(getErrorMessage(err))
@@ -66,7 +68,7 @@ export default function ShopPage() {
       {error && <Alert>{error}</Alert>}
       {success && (
         <div className="alert alert-success alert-dismissible py-2" role="status">
-          {success} Udstyr den på <Link to="/character" className="alert-link">Karakter</Link>-siden.
+          <RewardText parts={success} /> Udstyr den på <Link to="/character" className="alert-link">Karakter</Link>-siden.
           <button type="button" className="btn-close py-2" aria-label="Luk" onClick={() => setSuccess(null)} />
         </div>
       )}
@@ -96,7 +98,10 @@ export default function ShopPage() {
 
                       <div className="card-footer bg-transparent">
                         {item.owned ? (
-                          <span className="text-success small fw-semibold">✓ Købt</span>
+                          <span className="text-success small fw-semibold">
+                            <GameIcon name="tasksCompleted" className="me-1" />
+                            Købt
+                          </span>
                         ) : isConfirming ? (
                           <div className="d-flex align-items-center gap-2">
                             <span className="small me-auto">Køb for {item.price} points?</span>

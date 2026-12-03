@@ -6,8 +6,9 @@ import { completeTask, getTasks } from '../api/tasks'
 import type { TaskItem } from '../api/types'
 import { useAuth } from '../auth/useAuth'
 import { Alert, Button } from '../components/Form'
+import RewardText from '../components/RewardText'
 import { fromLocalIso, toLocalIso, toTimeInputValue } from '../utils/dates'
-import { rewardMessage } from '../utils/rewards'
+import { rewardMessage, type RewardPart } from '../utils/rewards'
 
 type ApiStatus = 'tjekker…' | 'online' | 'offline'
 
@@ -30,7 +31,7 @@ export default function DashboardPage() {
   const [tasks, setTasks] = useState<TaskItem[] | null>(null)
   const [completingId, setCompletingId] = useState<number | null>(null)
   const [error, setError] = useState<string | null>(null)
-  const [reward, setReward] = useState<string | null>(null)
+  const [reward, setReward] = useState<RewardPart[] | null>(null)
   const [status, setStatus] = useState<ApiStatus>('tjekker…')
   // Beregnes én gang, når siden åbnes – ligesom opgaverne
   const [today] = useState(() => {
@@ -83,7 +84,7 @@ export default function DashboardPage() {
               {error && <Alert>{error}</Alert>}
               {reward && (
                 <div className="alert alert-success alert-dismissible py-2" role="status">
-                  {reward}
+                  <RewardText parts={reward} />
                   <button type="button" className="btn-close py-2" aria-label="Luk" onClick={() => setReward(null)} />
                 </div>
               )}

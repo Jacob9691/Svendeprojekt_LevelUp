@@ -1,21 +1,30 @@
 import type { Achievement, AchievementType, CompleteTaskResponse, RecurrenceFrequency } from '../api/types'
 import type { IconName } from './icons'
 
+/** En del af en belønningsbesked. Ikonet vises foran teksten med <RewardText />. */
+export interface RewardPart {
+  text: string
+  icon?: IconName
+}
+
 /** Beskeden der vises, når en opgave er gennemført – inkl. udfordring, level og nye achievements. */
-export function rewardMessage(result: CompleteTaskResponse): string {
-  const parts = [`Godt gået! +${result.xpGained} XP og +${result.pointsGained} points.`]
+export function rewardMessage(result: CompleteTaskResponse): RewardPart[] {
+  const parts: RewardPart[] = [{ text: `Godt gået! +${result.xpGained} XP og +${result.pointsGained} points.` }]
 
   if (result.challenge) {
     const { name, progress, requiredCount, completed, rewardXp, rewardCoins } = result.challenge
     parts.push(
       completed
-        ? `🏁 Udfordringen "${name}" er gennemført! Bonus: +${rewardXp} XP og +${rewardCoins} points.`
-        : `Udfordring "${name}": ${progress}/${requiredCount}.`,
+        ? {
+            icon: 'challengesCompleted',
+            text: `Udfordringen "${name}" er gennemført! Bonus: +${rewardXp} XP og +${rewardCoins} points.`,
+          }
+        : { text: `Udfordring "${name}": ${progress}/${requiredCount}.` },
     )
   }
 
   if (result.leveledUp) {
-    parts.push(`Du er steget til level ${result.level}!`)
+    parts.push({ icon: 'level', text: `Du er steget til level ${result.level}!` })
   }
 
   const achievements = achievementsMessage(result.unlockedAchievements)
@@ -23,14 +32,14 @@ export function rewardMessage(result: CompleteTaskResponse): string {
     parts.push(achievements)
   }
 
-  return parts.join(' ')
+  return parts
 }
 
-/** "🏆 Nyt achievement: Første skridt" – tom tekst hvis listen er tom. */
-export function achievementsMessage(achievements: Achievement[]): string {
-  if (achievements.length === 0) return ''
+/** "Nyt achievement: Første skridt" med pokal-ikon – null hvis listen er tom. */
+export function achievementsMessage(achievements: Achievement[]): RewardPart | null {
+  if (achievements.length === 0) return null
   const label = achievements.length === 1 ? 'Nyt achievement' : 'Nye achievements'
-  return `🏆 ${label}: ${achievements.map((a) => a.name).join(', ')}.`
+  return { icon: 'trophy', text: `${label}: ${achievements.map((a) => a.name).join(', ')}.` }
 }
 
 export const achievementIcons: Record<AchievementType, IconName> = {

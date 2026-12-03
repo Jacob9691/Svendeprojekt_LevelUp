@@ -47,7 +47,7 @@ if (import.meta.env.DEV) {
     .filter((icon) => !svgByFile.has(icon.file))
     .map((icon) => `${icon.file}.svg`)
   if (missing.length > 0) {
-    console.info(`[GameIcon] Disse ikoner mangler i src/assets/icons og vises som emoji: ${missing.join(', ')}`)
+    console.warn(`[GameIcon] Disse ikoner mangler i src/assets/icons og vises ikke: ${missing.join(', ')}`)
   }
 }
 
@@ -65,23 +65,15 @@ interface GameIconProps {
 export default function GameIcon({ name, className, title }: GameIconProps) {
   const svg = prepared.get(name)
   const a11y = title ? { role: 'img', 'aria-label': title, title } : { 'aria-hidden': true }
-  const classes = `d-inline-block${className ? ` ${className}` : ''}`
 
-  if (!svg) {
-    return (
-      <span className={classes} {...a11y}>
-        {iconRegistry[name].fallback}
-      </span>
-    )
-  }
-
+  // Mangler filen, vises en tom plads i ikonets størrelse, så layoutet ikke hopper
   return (
     <span
-      className={classes}
+      className={`d-inline-block${className ? ` ${className}` : ''}`}
       style={{ width: '1em', height: '1em', lineHeight: 0, verticalAlign: '-0.125em' }}
       {...a11y}
       // Filerne ligger i projektet og bundtes ved build, de kommer ikke fra brugere
-      dangerouslySetInnerHTML={{ __html: svg }}
+      {...(svg && { dangerouslySetInnerHTML: { __html: svg } })}
     />
   )
 }

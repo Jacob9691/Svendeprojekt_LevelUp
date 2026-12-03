@@ -80,7 +80,8 @@ Login i frontenden (`frontend/src/auth`):
 
 Ikoner kommer fra [game-icons.net](https://game-icons.net) (CC BY 3.0). SVG-filerne lægges i
 `frontend/src/assets/icons`, og hvilket ikon der bruges hvor, står i `frontend/src/utils/icons.ts`.
-Se [README'en i ikonmappen](frontend/src/assets/icons/README.md).
+Alle ikoner kommer fra filerne – der bruges ingen emojis. Mangler en fil, vises en tom plads, og
+browserens konsol skriver under udvikling, hvilke filer der mangler.
 
 ## Login og sikkerhed
 
@@ -182,7 +183,7 @@ kan begge se hinandens ugeplaner. Har den anden allerede sendt en anmodning, bli
 
 I ugeplanen er der en liste over venner, hvor man sætter flueben ved dem, hvis opgaver skal vises oven i ens egne.
 Hver ven får sin egen farve, og navnet står foran opgaven. Venners opgaver kan ikke flyttes eller åbnes, og gennemførte
-opgaver er nedtonede med ✓. Valget huskes i browseren.
+opgaver er nedtonede. Valget huskes i browseren.
 
 - Venskaber ligger i tabellen `friendship` (`requester_id`, `addressee_id`, `status` = `Pending`/`Accepted`).
 - Venner ser kun titel, tidspunkt og status – ikke beskrivelsen.

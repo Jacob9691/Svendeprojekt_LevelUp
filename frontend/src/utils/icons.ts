@@ -32,14 +32,14 @@ export const iconRegistry = {
   trophy: { file: 'achievement', colors: true },
 
   // Onboarding: de områder brugeren kan vælge at fokusere på
-  areaExercise: { file: 'running-shoe' },
-  areaLearning: { file: 'book-cover' },
-  areaRoutine: { file: 'sunrise' },
-  areaHome: { file: 'house' },
-  areaWork: { file: 'laptop' },
-  areaMind: { file: 'meditation' },
-  areaHobby: { file: 'paint-brush' },
-  areaSocial: { file: 'conversation' },
+  areaExercise: { file: 'running-shoe', colors: true },
+  areaLearning: { file: 'book-cover', colors: true },
+  areaRoutine: { file: 'sunrise', colors: true },
+  areaHome: { file: 'house', colors: true },
+  areaWork: { file: 'laptop', colors: true },
+  areaMind: { file: 'meditation', colors: true },
+  areaHobby: { file: 'paint-brush', colors: true },
+  areaSocial: { file: 'conversation', colors: true },
 } satisfies Record<string, IconDefinition>
 
 export type IconName = keyof typeof iconRegistry

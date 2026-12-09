@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react'
+import { useState, type SubmitEvent } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { confirmAccount, resendConfirmation } from '../api/auth'
 import { getErrorMessage } from '../api/errors'
@@ -26,7 +26,7 @@ export default function ConfirmAccountPage() {
   const [loading, setLoading] = useState(false)
   const [resending, setResending] = useState(false)
 
-  async function handleSubmit(event: FormEvent) {
+  async function handleSubmit(event: SubmitEvent) {
     event.preventDefault()
     setError(null)
     setLoading(true)

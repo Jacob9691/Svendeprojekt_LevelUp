@@ -18,7 +18,7 @@ public interface IChallengeService
 
     /// <summary>
     /// Kaldes når en opgave er gennemført. Tæller udfordringen op, hvis opgaven hører til en,
-    /// og giver bonus, når den er færdig. Gemmer ikke – kalderen kalder SaveChanges.
+    /// og giver bonus, når den er færdig. Gemmer ikke - kalderen kalder SaveChanges.
     /// </summary>
     Task<ChallengeProgressDto?> RegisterCompletionAsync(TaskItem task, AppUser user);
 }

@@ -32,7 +32,7 @@ public partial class AppDbContext(DbContextOptions<AppDbContext> options)
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        // Opsætter Identity-tabellerne – skal kaldes først
+        // Opsætter Identity-tabellerne - skal kaldes først
         base.OnModelCreating(modelBuilder);
 
         modelBuilder.Entity<AppUser>(user =>
@@ -99,7 +99,7 @@ public partial class AppDbContext(DbContextOptions<AppDbContext> options)
 
             // SQL Server tillader ikke to cascade-veje fra app_user til samme tabel
             // (app_user → point_transaction og app_user → task → point_transaction).
-            // Derfor NO ACTION her – TaskService nulstiller referencen før en opgave slettes.
+            // Derfor NO ACTION her - TaskService nulstiller referencen før en opgave slettes.
             transaction.HasOne(t => t.Task)
                 .WithMany()
                 .HasForeignKey(t => t.TaskId)
@@ -139,7 +139,7 @@ public partial class AppDbContext(DbContextOptions<AppDbContext> options)
                 .WithMany(u => u.Reminders)
                 .HasForeignKey(r => r.UserId);
 
-            // Samme grund som ved point_transaction – TaskService sletter påmindelserne selv
+            // Samme grund som ved point_transaction - TaskService sletter påmindelserne selv
             reminder.HasOne(r => r.Task)
                 .WithMany()
                 .HasForeignKey(r => r.TaskId)

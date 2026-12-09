@@ -33,7 +33,7 @@ export default function AvailabilityStep({ days, slots, onDaysChange, onToggleSl
               >
                 {slot.label}
                 <span className="d-block small opacity-75">
-                  {slot.start}–{slot.end}
+                  {slot.start}-{slot.end}
                 </span>
               </button>
             </div>

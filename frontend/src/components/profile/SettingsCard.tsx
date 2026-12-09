@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react'
+import { useState, type SubmitEvent } from 'react'
 import { getErrorMessage } from '../../api/errors'
 import { updateSettings } from '../../api/profile'
 import type { Settings, TwoFactorMethod } from '../../api/types'
@@ -34,7 +34,7 @@ export default function SettingsCard({ settings, onSaved }: SettingsCardProps) {
     ? reminderOptions
     : [...reminderOptions, { value: minutesBefore, label: `${minutesBefore} minutter før` }]
 
-  async function handleSubmit(event: FormEvent) {
+  async function handleSubmit(event: SubmitEvent) {
     event.preventDefault()
     setError(null)
     setSaved(false)

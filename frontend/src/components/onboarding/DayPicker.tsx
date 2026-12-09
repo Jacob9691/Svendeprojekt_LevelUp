@@ -8,7 +8,7 @@ interface DayPickerProps {
   label: string
 }
 
-/** Ugedage som knapper, der kan slås til og fra (Man–Søn). */
+/** Ugedage som knapper, der kan slås til og fra (Man-Søn). */
 export default function DayPicker({ value, onChange, disabled, label }: DayPickerProps) {
   function toggle(day: DayOfWeek) {
     onChange(value.includes(day) ? value.filter((d) => d !== day) : sortDays([...value, day]))

@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react'
+import { useState, type SubmitEvent } from 'react'
 import { getErrorMessage, getFieldErrors } from '../../api/errors'
 import { confirmPhoneChange, requestPhoneChange } from '../../api/profile'
 import type { Settings } from '../../api/types'
@@ -22,7 +22,7 @@ export default function PhoneCard({ settings, onConfirmed }: PhoneCardProps) {
   const [error, setError] = useState<string | null>(null)
   const [success, setSuccess] = useState<string | null>(null)
 
-  async function handleSendCode(event: FormEvent) {
+  async function handleSendCode(event: SubmitEvent) {
     event.preventDefault()
     setError(null)
     setBusy(true)
@@ -38,7 +38,7 @@ export default function PhoneCard({ settings, onConfirmed }: PhoneCardProps) {
     }
   }
 
-  async function handleConfirm(event: FormEvent) {
+  async function handleConfirm(event: SubmitEvent) {
     event.preventDefault()
     setError(null)
     setBusy(true)

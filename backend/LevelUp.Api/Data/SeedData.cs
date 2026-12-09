@@ -99,7 +99,7 @@ public static class SeedData
 
     /// <summary>
     /// Opretter Mia, som er ven med demo-brugeren og har faste opgaver i denne og de næste tre uger.
-    /// Sker kun én gang – findes Mia, røres hun ikke.
+    /// Sker kun én gang - findes Mia, røres hun ikke.
     /// </summary>
     private static async Task SeedDemoFriendAsync(
         AppDbContext db, UserManager<AppUser> userManager, AppUser demoUser, string password)

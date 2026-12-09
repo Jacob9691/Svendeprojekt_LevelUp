@@ -6,7 +6,7 @@ namespace LevelUp.Api.Services;
 /// <summary>Beregner starttidspunkterne for gentagende opgaver og udfordringer.</summary>
 public static class Recurrence
 {
-    /// <summary>Højeste antal opgaver en serie må give – så man ikke ved en fejl laver tusindvis.</summary>
+    /// <summary>Højeste antal opgaver en serie må give - så man ikke ved en fejl laver tusindvis.</summary>
     public const int MaxOccurrences = 200;
 
     /// <summary>
@@ -32,7 +32,7 @@ public static class Recurrence
         return result;
     }
 
-    /// <summary>De første <paramref name="count"/> starttidspunkter – bruges af udfordringer.</summary>
+    /// <summary>De første <paramref name="count"/> starttidspunkter - bruges af udfordringer.</summary>
     public static List<DateTime> Count(DateTime start, RecurrenceFrequency frequency, int count) =>
         Generate(start, frequency).Take(Math.Min(count, MaxOccurrences)).ToList();
 

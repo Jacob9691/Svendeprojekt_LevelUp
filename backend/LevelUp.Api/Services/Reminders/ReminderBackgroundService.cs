@@ -38,7 +38,7 @@ public class ReminderBackgroundService(
             }
             catch (Exception ex) when (ex is not OperationCanceledException)
             {
-                // En fejl (f.eks. databasen er nede) må ikke stoppe tjenesten – prøv igen næste runde
+                // En fejl (f.eks. databasen er nede) må ikke stoppe tjenesten - prøv igen næste runde
                 logger.LogError(ex, "Fejl under afsendelse af påmindelser");
             }
         }

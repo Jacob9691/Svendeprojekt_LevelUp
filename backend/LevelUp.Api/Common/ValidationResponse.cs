@@ -19,7 +19,7 @@ public static class ValidationResponse
 
         foreach (var (key, entry) in context.ModelState)
         {
-            // Kun den første fejl pr. felt – et tomt felt skal bare give "skal udfyldes",
+            // Kun den første fejl pr. felt - et tomt felt skal bare give "skal udfyldes",
             // ikke også "er ikke en gyldig e-mailadresse"
             var error = entry.Errors.FirstOrDefault();
             if (error is null)
@@ -27,7 +27,7 @@ public static class ValidationResponse
                 continue;
             }
 
-            // JSON-fejl hedder f.eks. "$.confirmationMethod" – brug bare feltnavnet
+            // JSON-fejl hedder f.eks. "$.confirmationMethod" - brug bare feltnavnet
             var field = key.StartsWith("$.") ? key[2..] : key;
 
             // Fejl fra JSON-læsningen har en teknisk engelsk besked (eller ingen)

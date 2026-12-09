@@ -15,7 +15,7 @@ public interface IJwtTokenService
     /// <summary>Token der giver adgang til API'et.</summary>
     AccessToken CreateAccessToken(AppUser user);
 
-    /// <summary>Kortlivet token der kun beviser at adgangskoden var korrekt – bruges til 2FA-trinnet.</summary>
+    /// <summary>Kortlivet token der kun beviser at adgangskoden var korrekt - bruges til 2FA-trinnet.</summary>
     string CreateTwoFactorToken(AppUser user);
 
     /// <summary>Returnerer bruger-id'et, hvis 2FA-tokenet er gyldigt.</summary>

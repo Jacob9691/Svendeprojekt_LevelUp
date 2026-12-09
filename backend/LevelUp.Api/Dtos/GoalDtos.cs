@@ -36,7 +36,7 @@ public record ChallengeDto(
     DateTime? StartedAt,
     DateTime? CompletedAt);
 
-/// <summary>Hvornår udfordringens opgaver skal ligge i kalenderen – den første dag og tidspunktet.</summary>
+/// <summary>Hvornår udfordringens opgaver skal ligge i kalenderen - den første dag og tidspunktet.</summary>
 public class StartChallengeRequest : IValidatableObject
 {
     [Display(Name = "Starttidspunkt")]

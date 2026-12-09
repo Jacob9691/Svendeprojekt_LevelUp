@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react'
+import { useState, type SubmitEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { getErrorMessage } from '../api/errors'
 import { abandonChallenge, startChallenge } from '../api/goals'
@@ -31,7 +31,7 @@ export default function ChallengeCard({ challenge, onChanged }: ChallengeCardPro
   const { status, progress, requiredCount } = challenge
   const percent = Math.round((progress / requiredCount) * 100)
 
-  async function handleStart(event: FormEvent) {
+  async function handleStart(event: SubmitEvent) {
     event.preventDefault()
     setError(null)
     setBusy(true)
@@ -74,7 +74,7 @@ export default function ChallengeCard({ challenge, onChanged }: ChallengeCardPro
         </div>
         <p className="card-text small text-body-secondary mb-2">{challenge.description}</p>
         <p className="small mb-2">
-          "{challenge.taskTitle}" {repeatLabels[challenge.repeat]} – {requiredCount} gange
+          "{challenge.taskTitle}" {repeatLabels[challenge.repeat]} - {requiredCount} gange
         </p>
         <div className="d-flex gap-2 mb-2">
           <span className="badge text-bg-primary">+{challenge.rewardXp} XP</span>

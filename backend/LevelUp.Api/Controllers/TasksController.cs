@@ -28,7 +28,7 @@ public class TasksController(ITaskService taskService) : ControllerBase
         return CreatedAtAction(nameof(GetTask), new { id = task.Id }, task);
     }
 
-    /// <summary>Redigerer én opgave – også hvis den er del af en serie.</summary>
+    /// <summary>Redigerer én opgave - også hvis den er del af en serie.</summary>
     [HttpPut("{id:int}")]
     public async Task<ActionResult<TaskDto>> UpdateTask(int id, SaveTaskRequest request) =>
         await taskService.UpdateTaskAsync(id, request);

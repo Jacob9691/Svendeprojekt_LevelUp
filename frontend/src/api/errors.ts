@@ -38,7 +38,7 @@ export function getErrorMessage(error: unknown): string {
   const problem = getProblem(error)
   const fieldErrors = Object.values(problem?.errors ?? {}).flat()
 
-  // Brug feltfejlen når der kun er én – den er mere præcis end den generelle titel
+  // Brug feltfejlen når der kun er en - den er mere præcis end den generelle titel
   if (fieldErrors.length === 1) {
     return fieldErrors[0]
   }

@@ -7,7 +7,7 @@ export async function completeOnboarding(request: OnboardingRequest): Promise<On
   return data
 }
 
-/** Springer onboarding over – brugeren sendes ikke dertil igen. */
+/** Springer onboarding over - brugeren sendes ikke dertil igen. */
 export async function skipOnboarding(): Promise<void> {
   await api.post('/onboarding/skip')
 }

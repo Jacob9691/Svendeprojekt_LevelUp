@@ -63,7 +63,7 @@ export interface Profile {
   completedTasks: number
   inventoryCount: number
   createdAt: string
-  /** False for nye brugere – de sendes til onboarding (/welcome). */
+  /** False for nye brugere - de sendes til onboarding (/welcome). */
   onboardingCompleted: boolean
 }
 

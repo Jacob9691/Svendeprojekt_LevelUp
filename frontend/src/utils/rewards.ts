@@ -7,7 +7,7 @@ export interface RewardPart {
   icon?: IconName
 }
 
-/** Beskeden der vises, når en opgave er gennemført – inkl. udfordring, level og nye achievements. */
+/** Beskeden der vises, når en opgave er gennemført inkl. udfordring, level og nye achievements. */
 export function rewardMessage(result: CompleteTaskResponse): RewardPart[] {
   const parts: RewardPart[] = [{ text: `Godt gået! +${result.xpGained} XP og +${result.pointsGained} points.` }]
 
@@ -35,7 +35,7 @@ export function rewardMessage(result: CompleteTaskResponse): RewardPart[] {
   return parts
 }
 
-/** "Nyt achievement: Første skridt" med pokal-ikon – null hvis listen er tom. */
+/** "Nyt achievement: Første skridt" med pokal-ikon, null hvis listen er tom. */
 export function achievementsMessage(achievements: Achievement[]): RewardPart | null {
   if (achievements.length === 0) return null
   const label = achievements.length === 1 ? 'Nyt achievement' : 'Nye achievements'

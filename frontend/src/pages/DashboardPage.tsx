@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { api } from '../api/client'
 import { getErrorMessage } from '../api/errors'
 import { completeTask, getTasks } from '../api/tasks'
 import type { TaskItem } from '../api/types'
@@ -9,8 +8,6 @@ import { Alert, Button } from '../components/Form'
 import RewardText from '../components/RewardText'
 import { fromLocalIso, toLocalIso, toTimeInputValue } from '../utils/dates'
 import { rewardMessage, type RewardPart } from '../utils/rewards'
-
-type ApiStatus = 'tjekker…' | 'online' | 'offline'
 
 /** I dag fra kl. 00:00 til i morgen kl. 00:00 (lokal tid). */
 function todayRange(): { from: string; to: string } {
@@ -23,7 +20,7 @@ function todayRange(): { from: string; to: string } {
 
 function timeText(task: TaskItem): string {
   const start = toTimeInputValue(fromLocalIso(task.scheduledStart))
-  return task.scheduledEnd ? `${start}–${toTimeInputValue(fromLocalIso(task.scheduledEnd))}` : start
+  return task.scheduledEnd ? `${start}-${toTimeInputValue(fromLocalIso(task.scheduledEnd))}` : start
 }
 
 export default function DashboardPage() {
@@ -32,8 +29,7 @@ export default function DashboardPage() {
   const [completingId, setCompletingId] = useState<number | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [reward, setReward] = useState<RewardPart[] | null>(null)
-  const [status, setStatus] = useState<ApiStatus>('tjekker…')
-  // Beregnes én gang, når siden åbnes – ligesom opgaverne
+  // Beregnes en gang, når siden åbnes - ligesom opgaverne
   const [today] = useState(() => {
     const text = new Date().toLocaleDateString('da-DK', { weekday: 'long', day: 'numeric', month: 'long' })
     return text.charAt(0).toUpperCase() + text.slice(1) // "Torsdag 26. november"
@@ -44,11 +40,6 @@ export default function DashboardPage() {
     getTasks(from, to)
       .then(setTasks)
       .catch((err) => setError(getErrorMessage(err)))
-
-    api
-      .get('/health')
-      .then(() => setStatus('online'))
-      .catch(() => setStatus('offline'))
   }, [])
 
   async function handleComplete(task: TaskItem) {
@@ -181,13 +172,6 @@ export default function DashboardPage() {
             ) : (
               <p className="card-text text-body-secondary">Henter…</p>
             )}
-          </div>
-        </div>
-
-        <div className="card">
-          <div className="card-body">
-            <h2 className="h6 card-title">System</h2>
-            <p className="card-text text-body-secondary small mb-0">API status: {status}</p>
           </div>
         </div>
       </div>

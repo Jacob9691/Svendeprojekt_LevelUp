@@ -70,7 +70,7 @@ export default function FinishStep({ value, onChange, smsAvailable, tasksPerWeek
           <div className="alert alert-info py-2 mb-0">
             {tasksPerWeek === 0
               ? 'Du har ikke valgt nogen opgaver. Du kan altid tilføje dem i ugeplanen.'
-              : `Du får ${tasksPerWeek} opgaver om ugen – det er ${tasksPerWeek * 20} XP, hvis du klarer dem alle!`}
+              : `Du får ${tasksPerWeek} opgaver om ugen, det er ${tasksPerWeek * 20} XP, hvis du klarer dem alle!`}
           </div>
         </div>
       </div>

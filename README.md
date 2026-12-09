@@ -1,11 +1,11 @@
 # LevelUp
 
-Gamificeret planlægningsplatform – svendeprøveprojekt.
+Gamificeret planlægningsplatform - svendeprøveprojekt.
 
 ## Struktur
 
 ```
-backend/             ASP.NET Core Web API (.NET 10) – LevelUp.slnx
+backend/             ASP.NET Core Web API (.NET 10) - LevelUp.slnx
 frontend/            React + TypeScript (Vite)
 docker-compose.yml   SQL Server 2022 og Mailpit (test-mailserver) til udvikling
 ```
@@ -39,7 +39,7 @@ Krav: .NET 10 SDK, Node.js 22+ og Docker Desktop.
    dotnet user-secrets set "Jwt:SigningKey" "<tilfældig tekst på mindst 32 tegn>" --project backend/LevelUp.Api
    ```
 
-   Valgfrit – opretter en bekræftet demo-bruger (`demo@levelup.local`) og demo-vennen Mia (`mia@levelup.local`,
+   Valgfrit - opretter en bekræftet demo-bruger (`demo@levelup.local`) og demo-vennen Mia (`mia@levelup.local`,
    med en ugeplan for de næste uger) med denne adgangskode:
 
    ```bash
@@ -80,18 +80,18 @@ Login i frontenden (`frontend/src/auth`):
 
 Ikoner kommer fra [game-icons.net](https://game-icons.net) (CC BY 3.0). SVG-filerne lægges i
 `frontend/src/assets/icons`, og hvilket ikon der bruges hvor, står i `frontend/src/utils/icons.ts`.
-Alle ikoner kommer fra filerne – der bruges ingen emojis. Mangler en fil, vises en tom plads, og
+Alle ikoner kommer fra filerne - der bruges ingen emojis. Mangler en fil, vises en tom plads, og
 browserens konsol skriver under udvikling, hvilke filer der mangler.
 
 ## Login og sikkerhed
 
 Login sker i to trin med ASP.NET Core Identity og JWT:
 
-1. **Registrering** – `POST /api/auth/register` opretter kontoen og sender en 6-cifret kode via e-mail eller SMS.
+1. **Registrering** - `POST /api/auth/register` opretter kontoen og sender en 6-cifret kode via e-mail eller SMS.
    Kontoen bekræftes med `POST /api/auth/confirm`. Man kan ikke logge ind før kontoen er bekræftet.
-2. **Login trin 1** – `POST /api/auth/login` tjekker e-mail og adgangskode og sender en engangskode
+2. **Login trin 1** - `POST /api/auth/login` tjekker e-mail og adgangskode og sender en engangskode
    via brugerens valgte 2FA-metode. Svaret indeholder et kortlivet `twoFactorToken` (10 min).
-3. **Login trin 2** – `POST /api/auth/login/2fa` med `twoFactorToken` og koden returnerer et `accessToken` (JWT, 60 min).
+3. **Login trin 2** - `POST /api/auth/login/2fa` med `twoFactorToken` og koden returnerer et `accessToken` (JWT, 60 min).
 4. Alle andre endpoints kræver headeren `Authorization: Bearer <accessToken>`. I Swagger bruges knappen **Authorize**.
 
 Beskyttelse:
@@ -109,22 +109,22 @@ Alle endpoints kan afprøves i Swagger UI eller med [LevelUp.Api.http](backend/L
 
 | Metode | Endpoint | Beskrivelse |
 | --- | --- | --- |
-| POST | `/api/auth/register` | Opret konto – sender bekræftelseskode |
+| POST | `/api/auth/register` | Opret konto - sender bekræftelseskode |
 | POST | `/api/auth/confirm` | Bekræft konto med kode |
 | POST | `/api/auth/confirm/resend` | Send ny bekræftelseskode |
-| POST | `/api/auth/login` | Login trin 1 – sender engangskode |
-| POST | `/api/auth/login/2fa` | Login trin 2 – returnerer JWT |
+| POST | `/api/auth/login` | Login trin 1 - sender engangskode |
+| POST | `/api/auth/login/2fa` | Login trin 2 - returnerer JWT |
 | POST | `/api/auth/login/2fa/resend` | Send ny engangskode |
 | GET | `/api/tasks?from=&to=` | Brugerens opgaver, evt. for én uge |
 | GET | `/api/tasks/{id}` | Én opgave |
-| POST | `/api/tasks` | Opret opgave – med `repeat` og `repeatUntil` oprettes en gentagende serie |
+| POST | `/api/tasks` | Opret opgave - med `repeat` og `repeatUntil` oprettes en gentagende serie |
 | PUT | `/api/tasks/{id}` | Rediger opgave |
-| DELETE | `/api/tasks/{id}?following=` | Slet opgave – med `following=true` også senere opgaver i serien |
-| POST | `/api/tasks/{id}/complete` | Gennemfør opgave – giver XP og points |
+| DELETE | `/api/tasks/{id}?following=` | Slet opgave - med `following=true` også senere opgaver i serien |
+| POST | `/api/tasks/{id}/complete` | Gennemfør opgave - giver XP og points |
 | GET | `/api/achievements` | Alle achievements med fremskridt (låser nye op, hvis de er nået) |
 | GET | `/api/challenges` | Udfordringer og brugerens status |
-| POST | `/api/challenges/{id}/start` | Start udfordring – lægger opgaverne i kalenderen |
-| DELETE | `/api/challenges/{id}` | Opgiv udfordring – fjerner ikke-gennemførte opgaver |
+| POST | `/api/challenges/{id}/start` | Start udfordring - lægger opgaverne i kalenderen |
+| DELETE | `/api/challenges/{id}` | Opgiv udfordring - fjerner ikke-gennemførte opgaver |
 | GET | `/api/shop/items` | Genstande i shoppen |
 | POST | `/api/shop/items/{id}/purchase` | Køb genstand |
 | GET | `/api/inventory` | Brugerens inventar |
@@ -186,7 +186,7 @@ Hver ven får sin egen farve, og navnet står foran opgaven. Venners opgaver kan
 opgaver er nedtonede. Valget huskes i browseren.
 
 - Venskaber ligger i tabellen `friendship` (`requester_id`, `addressee_id`, `status` = `Pending`/`Accepted`).
-- Venner ser kun titel, tidspunkt og status – ikke beskrivelsen.
+- Venner ser kun titel, tidspunkt og status - ikke beskrivelsen.
 - `GET /api/friends/tasks` returnerer kun opgaver fra brugere, der faktisk er venner. Andre id'er ignoreres.
 - `POST /api/friends/requests` har samme kaldsbegrænsning som login, så man ikke kan gætte e-mails.
 

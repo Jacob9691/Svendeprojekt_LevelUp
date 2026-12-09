@@ -12,7 +12,7 @@ public interface IOnboardingService
     /// <summary>Gemmer valgene, lægger opgaverne i kalenderen og markerer onboarding som gennemført.</summary>
     Task<OnboardingResponse> CompleteAsync(OnboardingRequest request);
 
-    /// <summary>Brugeren vil selv sætte ugeplanen op – send dem ikke til onboarding igen.</summary>
+    /// <summary>Brugeren vil selv sætte ugeplanen op - send dem ikke til onboarding igen.</summary>
     Task SkipAsync();
 }
 
@@ -43,7 +43,7 @@ public class OnboardingService(AppDbContext db, ICurrentUserService currentUser)
         settings.SmsEnabled = request.SmsReminders;
         settings.ReminderMinutesBefore = request.ReminderMinutesBefore;
 
-        // Hvornår brugeren har tid – erstatter tidligere valg, hvis onboarding køres igen
+        // Hvornår brugeren har tid - erstatter tidligere valg, hvis onboarding køres igen
         db.WeeklyAvailability.RemoveRange(db.WeeklyAvailability.Where(a => a.UserId == user.Id));
         db.WeeklyAvailability.AddRange(request.Availability
             .DistinctBy(a => (a.Day, a.StartTime, a.EndTime))

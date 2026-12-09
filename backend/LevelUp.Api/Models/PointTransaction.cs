@@ -1,7 +1,7 @@
 namespace LevelUp.Api.Models;
 
 /// <summary>
-/// Log over alle ændringer i brugerens points – både belønninger og køb.
+/// Log over alle ændringer i brugerens points - både belønninger og køb.
 /// </summary>
 public class PointTransaction
 {

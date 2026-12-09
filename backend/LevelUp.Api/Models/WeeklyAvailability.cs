@@ -1,6 +1,6 @@
 namespace LevelUp.Api.Models;
 
-/// <summary>Hvornår brugeren har tid i løbet af ugen – sættes under onboarding.</summary>
+/// <summary>Hvornår brugeren har tid i løbet af ugen - sættes under onboarding.</summary>
 public class WeeklyAvailability
 {
     public int Id { get; set; }

@@ -6,7 +6,7 @@
 GET {{host}}/health
 
 ### ---------- Registrering og login ----------
-# Koder til e-mail ses i Mailpit: http://localhost:8025 – SMS-koder står i API'ets log.
+# Koder til e-mail ses i Mailpit: http://localhost:8025 - SMS-koder står i API'ets log.
 
 ### Opret konto
 POST {{host}}/auth/register
@@ -29,7 +29,7 @@ Content-Type: application/json
   "method": "Email"
 }
 
-### Login trin 1 – sender engangskode
+### Login trin 1 - sender engangskode
 # @name login
 POST {{host}}/auth/login
 Content-Type: application/json
@@ -39,7 +39,7 @@ Content-Type: application/json
   "password": "{{password}}"
 }
 
-### Login trin 2 – indsæt koden fra mailen
+### Login trin 2 - indsæt koden fra mailen
 # @name verify
 POST {{host}}/auth/login/2fa
 Content-Type: application/json

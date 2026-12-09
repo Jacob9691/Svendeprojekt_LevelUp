@@ -98,7 +98,7 @@ export default function WeekPlanPage() {
     onboarding
       ? onboarding.tasksCreated > 0
         ? `Din ugeplan er klar! Vi har lagt ${onboarding.tasksCreated} opgaver i din kalender. Tryk på en opgave, når du har gjort den, og optjen XP.`
-        : 'Velkommen! Din kalender er tom – træk i den for at lave din første opgave.'
+        : 'Velkommen! Din kalender er tom, træk i den for at lave din første opgave.'
       : null,
   )
 
@@ -214,7 +214,7 @@ export default function WeekPlanPage() {
       <div className="d-flex justify-content-between align-items-center gap-3 mb-3">
         <p className="text-body-secondary mb-0">Træk i kalenderen eller tryk på en opgave for at redigere den.</p>
         <div className="d-flex flex-wrap justify-content-end gap-2">
-          {/* Samme guide som nye brugere får – lægger flere opgaver ind ud fra mål og tid */}
+          {/* Samme guide som nye brugere får - lægger flere opgaver ind ud fra mål og tid */}
           <Link to="/welcome" className="btn btn-outline-primary text-nowrap">
             Hjælp til ugeplanen
           </Link>

@@ -10,7 +10,7 @@ public interface ITaskService
 {
     Task<List<TaskDto>> GetTasksAsync(DateTime? from, DateTime? to);
     Task<TaskDto> GetTaskAsync(int id);
-    /// <summary>Opretter opgaven – eller én opgave pr. gentagelse. Returnerer den første.</summary>
+    /// <summary>Opretter opgaven - eller én opgave pr. gentagelse. Returnerer den første.</summary>
     Task<TaskDto> CreateTaskAsync(CreateTaskRequest request);
     Task<TaskDto> UpdateTaskAsync(int id, SaveTaskRequest request);
     /// <summary>

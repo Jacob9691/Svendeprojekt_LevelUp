@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react'
+import { useEffect, useState, type SubmitEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { getErrorMessage } from '../api/errors'
 import {
@@ -72,7 +72,7 @@ export default function FriendsPage() {
     }
   }
 
-  async function handleSend(e: FormEvent) {
+  async function handleSend(e: SubmitEvent) {
     e.preventDefault()
     setError(null)
     setSuccess(null)
@@ -156,7 +156,7 @@ export default function FriendsPage() {
   return (
     <>
       <p className="text-body-secondary">
-        Venner kan se hinandens ugeplaner – titel og tidspunkt, ikke beskrivelsen. I ugeplanen vælger du, hvis plan du
+        Venner kan se hinandens ugeplaner, titel og tidspunkt, ikke beskrivelsen. I ugeplanen vælger du, hvis plan du
         vil se oven i din egen.
       </p>
 

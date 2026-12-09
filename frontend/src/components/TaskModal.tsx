@@ -1,4 +1,4 @@
-import { useEffect, useId, useState, type FormEvent } from 'react'
+import { useEffect, useId, useState, type SubmitEvent } from 'react'
 import { getErrorMessage, getFieldErrors } from '../api/errors'
 import { completeTask, createTask, deleteTask, updateTask } from '../api/tasks'
 import type { CompleteTaskResponse, RecurrenceFrequency, TaskItem } from '../api/types'
@@ -68,7 +68,7 @@ export default function TaskModal({ mode, onClose, onChanged, onCompleted }: Tas
     }
   }, [onClose])
 
-  async function handleSave(event: FormEvent) {
+  async function handleSave(event: SubmitEvent) {
     event.preventDefault()
     setError(null)
     setFieldErrors({})

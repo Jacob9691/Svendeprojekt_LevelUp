@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react'
+import { useState, type SubmitEvent } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { login, resendTwoFactor, verifyTwoFactor } from '../api/auth'
 import { getErrorCode, getErrorMessage } from '../api/errors'
@@ -13,8 +13,8 @@ interface LoginState {
 
 /**
  * Login i to trin:
- * 1) e-mail og adgangskode → API'et sender en engangskode
- * 2) engangskoden → API'et returnerer et access token
+ * 1) e-mail og adgangskode -> API'et sender en engangskode
+ * 2) engangskoden -> API'et returnerer et access token
  */
 export default function LoginPage() {
   const { signIn } = useAuth()
@@ -31,7 +31,7 @@ export default function LoginPage() {
   )
   const [loading, setLoading] = useState(false)
 
-  async function handlePassword(event: FormEvent) {
+  async function handlePassword(event: SubmitEvent) {
     event.preventDefault()
     setError(null)
     setInfo(null)
@@ -49,7 +49,7 @@ export default function LoginPage() {
     }
   }
 
-  async function handleCode(event: FormEvent) {
+  async function handleCode(event: SubmitEvent) {
     event.preventDefault()
     if (!challenge) return
 

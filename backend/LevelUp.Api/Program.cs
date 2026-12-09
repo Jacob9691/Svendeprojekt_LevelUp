@@ -52,15 +52,15 @@ builder.Services.AddCors(options =>
               .AllowAnyMethod());
 });
 
-// Database – SQL Server. Connection string ligger i user-secrets (se README).
+// Database - SQL Server. Connection string ligger i user-secrets (se README).
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
     ?? throw new InvalidOperationException(
-        "Connection string 'DefaultConnection' mangler. Sæt den med 'dotnet user-secrets' – se README.");
+        "Connection string 'DefaultConnection' mangler. Sæt den med 'dotnet user-secrets' - se README.");
 
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(connectionString));
 
-// Identity, JWT, e-mail/SMS og rate limiting – se Common/AuthSetup.cs
+// Identity, JWT, e-mail/SMS og rate limiting - se Common/AuthSetup.cs
 builder.Services.AddLevelUpAuth(builder.Configuration);
 
 // Services
@@ -73,7 +73,7 @@ builder.Services.AddScoped<IChallengeService, ChallengeService>();
 builder.Services.AddScoped<IOnboardingService, OnboardingService>();
 builder.Services.AddScoped<IFriendService, FriendService>();
 
-// Påmindelser: baggrundstjenesten tjekker hvert minut og sender e-mail/SMS – se Services/Reminders
+// Påmindelser: baggrundstjenesten tjekker hvert minut og sender e-mail/SMS - se Services/Reminders
 builder.Services.AddOptions<ReminderOptions>()
     .Bind(builder.Configuration.GetSection(ReminderOptions.SectionName))
     .ValidateDataAnnotations()
@@ -91,7 +91,7 @@ if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi().AllowAnonymous();
 
-    // Swagger UI på /swagger – viser dokumentet som MapOpenApi genererer
+    // Swagger UI på /swagger - viser dokumentet som MapOpenApi genererer
     app.UseSwaggerUI(options =>
     {
         options.SwaggerEndpoint("/openapi/v1.json", "LevelUp API v1");

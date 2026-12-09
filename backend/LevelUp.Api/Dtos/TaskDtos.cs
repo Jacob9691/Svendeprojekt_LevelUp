@@ -54,7 +54,7 @@ public class SaveTaskRequest : IValidatableObject
     }
 }
 
-/// <summary>Oprettelse af en opgave – eventuelt som en gentagende serie.</summary>
+/// <summary>Oprettelse af en opgave - eventuelt som en gentagende serie.</summary>
 public class CreateTaskRequest : SaveTaskRequest
 {
     /// <summary>Hvor ofte opgaven gentages. Null = kun én gang.</summary>
@@ -93,7 +93,7 @@ public class CreateTaskRequest : SaveTaskRequest
 }
 
 /// <summary>
-/// Svar når en opgave er gennemført. XpGained/PointsGained er for selve opgaven – bonus for en
+/// Svar når en opgave er gennemført. XpGained/PointsGained er for selve opgaven - bonus for en
 /// gennemført udfordring står i Challenge. TotalXp, CoinBalance og Level er efter begge dele.
 /// </summary>
 public record CompleteTaskResponse(

@@ -35,7 +35,7 @@ public class FriendService(AppDbContext db, ICurrentUserService currentUser) : I
     /// <summary>Hvor mange venners ugeplaner der kan hentes på én gang.</summary>
     public const int MaxFriendsPerRequest = 20;
 
-    /// <summary>Længste periode der kan hentes – lidt over en måned, så både uge- og dagsvisning kan bruge det.</summary>
+    /// <summary>Længste periode der kan hentes - lidt over en måned, så både uge- og dagsvisning kan bruge det.</summary>
     public const int MaxDays = 42;
 
     public async Task<FriendsOverviewDto> GetOverviewAsync()
@@ -87,7 +87,10 @@ public class FriendService(AppDbContext db, ICurrentUserService currentUser) : I
         var userId = currentUser.UserId;
         var email = request.Email.Trim();
 
-        var other = await db.Users.FirstOrDefaultAsync(u => u.Email == email && u.EmailConfirmed)
+        // Kontoen skal være bekræftet, men det kan være via e-mail eller SMS (samme regel som AccountConfirmation).
+        // Kræves EmailConfirmed, kan en ven der kun har bekræftet sin telefon ikke findes igen, når man har fjernet dem.
+        var other = await db.Users.FirstOrDefaultAsync(u =>
+                u.Email == email && (u.EmailConfirmed || u.PhoneNumberConfirmed))
             ?? throw new BusinessRuleException("Der findes ingen bruger med den e-mail.", "userNotFound");
 
         if (other.Id == userId)
@@ -113,7 +116,7 @@ public class FriendService(AppDbContext db, ICurrentUserService currentUser) : I
         }
         else
         {
-            // Den anden har allerede spurgt – så er I venner nu
+            // Den anden har allerede spurgt - så er I venner nu
             Accept(existing);
         }
 

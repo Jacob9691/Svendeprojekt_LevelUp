@@ -66,7 +66,7 @@ public class AuthService(
 
     public async Task ConfirmAccountAsync(ConfirmAccountRequest request)
     {
-        // Samme fejlbesked uanset om brugeren findes – så man ikke kan gætte hvilke e-mails der er oprettet
+        // Samme fejlbesked uanset om brugeren findes - så man ikke kan gætte hvilke e-mails der er oprettet
         var user = await userManager.FindByEmailAsync(request.Email)
             ?? throw new RequestValidationException(nameof(request.Code), InvalidCodeMessage);
 

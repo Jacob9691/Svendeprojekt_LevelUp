@@ -36,7 +36,7 @@ public class ReminderService(
                 r.ScheduledAt,
                 r.Channel,
                 r.Status,
-                // Gemmes som UTC – markeres som UTC, så JSON får et "Z" og browseren viser den rigtige tid
+                // Gemmes som UTC - markeres som UTC, så JSON får et "Z" og browseren viser den rigtige tid
                 r.SentAt.HasValue ? DateTime.SpecifyKind(r.SentAt.Value, DateTimeKind.Utc) : null))
             .ToListAsync();
 

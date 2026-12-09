@@ -2,7 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace LevelUp.Api.Common;
 
-/// <summary>Indstillinger for JWT. Sektionen "Jwt" i appsettings – SigningKey ligger i user-secrets.</summary>
+/// <summary>Indstillinger for JWT. Sektionen "Jwt" i appsettings - SigningKey ligger i user-secrets.</summary>
 public class JwtOptions
 {
     public const string SectionName = "Jwt";

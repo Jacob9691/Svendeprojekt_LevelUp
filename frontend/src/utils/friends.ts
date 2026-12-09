@@ -30,6 +30,6 @@ export function setSelectedFriends(userId: number, friendIds: number[]): void {
   try {
     localStorage.setItem(storageKey(userId), JSON.stringify(friendIds))
   } catch {
-    // Privat browsing o.l. – valget huskes bare ikke
+    // valget huskes bare ikke
   }
 }

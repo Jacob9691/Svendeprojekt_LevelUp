@@ -1,7 +1,7 @@
-// Alle ikoner i appen, samlet ét sted. Navnet til venstre er det koden bruger (<GameIcon name="hat" />),
+// Alle ikoner i appen, samlet et sted. Navnet til venstre er det koden bruger (<GameIcon name="hat" />),
 // "file" er SVG-filen i src/assets/icons (uden .svg). Se README.md i den mappe.
 //
-// Ikonerne kommer kun fra SVG-filerne – der bruges ingen emojis. Mangler en fil, vises en tom plads
+// Ikonerne kommer kun fra SVG-filerne. Mangler en fil, vises en tom plads
 // i ikonets størrelse, og konsollen skriver under udvikling, hvilke filer der mangler.
 
 export interface IconDefinition {

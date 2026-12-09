@@ -17,7 +17,7 @@ public static class ReminderMessages
         "Psst, {0} … \"{1}\" starter {2}. Der ligger {3} XP og venter, og de bliver ikke yngre.",
         "Dragen sover ikke, {0}! \"{1}\" starter {2}. Find sværdet frem.",
         "Breaking news: {0} skal i gang med \"{1}\" {2}. Eksperter forudser et level up.",
-        "Sofaen har ringet. Den synes, I to skal holde en pause. \"{1}\" starter {2}.",
+        "Sengen har ringet. Den synes, I to skal holde en pause. \"{1}\" starter {2}.",
         "Din karakter keder sig, {0}. \"{1}\" starter {2}, og det er chancen for at give den lidt action.",
         "Dette er ikke en øvelse! \"{1}\" starter {2}. Gennemfør den og høst {3} XP.",
         "En vild opgave nærmer sig! \"{1}\" starter {2}. Du kan kæmpe eller … nej, du skal bare kæmpe.",

@@ -74,8 +74,10 @@ Alle endpoints kræver headeren `Authorization: Bearer <token>`, undtagen `/api/
 | Login | POST | `/api/auth/confirm` | Bekræfter kontoen med koden |
 | Login | POST | `/api/auth/confirm/resend` | Sender en ny bekræftelseskode |
 | Login | POST | `/api/auth/login` | Trin 1: tjekker e-mail og adgangskode og sender en engangskode |
-| Login | POST | `/api/auth/login/2fa` | Trin 2: tjekker engangskoden og returnerer et JWT-token |
+| Login | POST | `/api/auth/login/2fa` | Trin 2: tjekker engangskoden, returnerer et access token (15 min) og sætter refresh tokenet i en HttpOnly-cookie (14 dage) |
 | Login | POST | `/api/auth/login/2fa/resend` | Sender en ny engangskode |
+| Login | POST | `/api/auth/refresh` | Giver et nyt access token ud fra refresh-cookien og udskifter cookien med en ny |
+| Login | POST | `/api/auth/logout` | Gør refresh tokenet ugyldigt og sletter cookien |
 | Opgaver | GET | `/api/tasks?from=&to=` | Henter brugerens opgaver i en periode |
 | Opgaver | GET | `/api/tasks/{id}` | Henter én opgave |
 | Opgaver | POST | `/api/tasks` | Opretter en opgave, eventuelt som en gentagende serie |

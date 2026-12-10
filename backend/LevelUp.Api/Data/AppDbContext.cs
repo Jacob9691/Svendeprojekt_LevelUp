@@ -29,6 +29,7 @@ public partial class AppDbContext(DbContextOptions<AppDbContext> options)
     public DbSet<Challenge> Challenges => Set<Challenge>();
     public DbSet<UserChallenge> UserChallenges => Set<UserChallenge>();
     public DbSet<Friendship> Friendships => Set<Friendship>();
+    public DbSet<RefreshToken> RefreshTokens => Set<RefreshToken>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -209,6 +210,19 @@ public partial class AppDbContext(DbContextOptions<AppDbContext> options)
             // Ét venskab pr. par. Den omvendte retning tjekkes i FriendService
             friendship.HasIndex(f => new { f.RequesterId, f.AddresseeId }).IsUnique();
             friendship.HasIndex(f => f.AddresseeId);
+        });
+
+        modelBuilder.Entity<RefreshToken>(token =>
+        {
+            token.Property(t => t.TokenHash).HasMaxLength(64);
+            token.Property(t => t.CreatedAt).HasDefaultValueSql(UtcNowSql);
+
+            token.HasOne(t => t.User)
+                .WithMany()
+                .HasForeignKey(t => t.UserId);
+
+            token.HasIndex(t => t.TokenHash).IsUnique();
+            token.HasIndex(t => t.UserId);
         });
 
         ApplySnakeCaseNames(modelBuilder);

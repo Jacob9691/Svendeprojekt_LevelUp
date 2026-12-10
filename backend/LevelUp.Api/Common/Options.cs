@@ -17,8 +17,13 @@ public class JwtOptions
     [Required, MinLength(32)]
     public string SigningKey { get; init; } = string.Empty;
 
+    /// <summary>Access tokenet holdes kort, fordi det ikke kan trækkes tilbage. Det fornyes med refresh tokenet.</summary>
     [Range(1, 1440)]
-    public int AccessTokenMinutes { get; init; } = 60;
+    public int AccessTokenMinutes { get; init; } = 15;
+
+    /// <summary>Hvor længe brugeren forbliver logget ind uden at bruge applikationen.</summary>
+    [Range(1, 90)]
+    public int RefreshTokenDays { get; init; } = 14;
 
     /// <summary>Hvor længe brugeren har til at indtaste 2FA-koden efter adgangskoden.</summary>
     [Range(1, 60)]

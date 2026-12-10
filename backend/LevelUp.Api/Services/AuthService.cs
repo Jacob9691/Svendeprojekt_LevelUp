@@ -6,25 +6,32 @@ using Microsoft.AspNetCore.Identity;
 
 namespace LevelUp.Api.Services;
 
+/// <summary>Access tokenet sendes i svaret, refresh tokenet lægges i en HttpOnly-cookie af controlleren.</summary>
+public record AuthResult(AuthResponse Response, IssuedRefreshToken RefreshToken);
+
 public interface IAuthService
 {
     Task<RegisterResponse> RegisterAsync(RegisterRequest request);
     Task ConfirmAccountAsync(ConfirmAccountRequest request);
     Task ResendConfirmationAsync(ResendConfirmationRequest request);
     Task<LoginResponse> LoginAsync(LoginRequest request);
-    Task<AuthResponse> VerifyTwoFactorAsync(VerifyTwoFactorRequest request);
+    Task<AuthResult> VerifyTwoFactorAsync(VerifyTwoFactorRequest request);
     Task<LoginResponse> ResendTwoFactorAsync(ResendTwoFactorRequest request);
+    Task<AuthResult> RefreshAsync(string? refreshToken);
+    Task LogoutAsync(string? refreshToken);
 }
 
 /// <summary>
 /// Registrering, kontobekræftelse og login i to trin:
 /// 1) e-mail + adgangskode → engangskode sendes, og der returneres et kortlivet 2FA-token
-/// 2) 2FA-token + engangskode → JWT access token
+/// 2) 2FA-token + engangskode → JWT access token og refresh token
+/// Access tokenet udløber hurtigt og fornyes med refresh tokenet, så brugeren forbliver logget ind.
 /// </summary>
 public class AuthService(
     UserManager<AppUser> userManager,
     SignInManager<AppUser> signInManager,
     IJwtTokenService jwtTokenService,
+    IRefreshTokenService refreshTokenService,
     IVerificationCodeSender codeSender,
     ILogger<AuthService> logger) : IAuthService
 {
@@ -142,7 +149,7 @@ public class AuthService(
         return await SendLoginCodeAsync(user);
     }
 
-    public async Task<AuthResponse> VerifyTwoFactorAsync(VerifyTwoFactorRequest request)
+    public async Task<AuthResult> VerifyTwoFactorAsync(VerifyTwoFactorRequest request)
     {
         var user = await GetUserFromTwoFactorTokenAsync(request.TwoFactorToken);
 
@@ -160,11 +167,30 @@ public class AuthService(
         await userManager.ResetAccessFailedCountAsync(user);
         logger.LogInformation("Bruger {UserId} loggede ind", user.Id);
 
+        return CreateResult(user, await refreshTokenService.CreateAsync(user.Id));
+    }
+
+    public async Task<AuthResult> RefreshAsync(string? refreshToken)
+    {
+        var (user, nextToken) = await refreshTokenService.RotateAsync(refreshToken);
+
+        // En låst konto må ikke få nye access tokens
+        await EnsureNotLockedOutAsync(user);
+
+        return CreateResult(user, nextToken);
+    }
+
+    public Task LogoutAsync(string? refreshToken) => refreshTokenService.RevokeAsync(refreshToken);
+
+    private AuthResult CreateResult(AppUser user, IssuedRefreshToken refreshToken)
+    {
         var accessToken = jwtTokenService.CreateAccessToken(user);
-        return new AuthResponse(
+        var response = new AuthResponse(
             accessToken.Token,
             accessToken.ExpiresAt,
             new AuthUserDto(user.Id, user.Email!, user.DisplayName));
+
+        return new AuthResult(response, refreshToken);
     }
 
     public async Task<LoginResponse> ResendTwoFactorAsync(ResendTwoFactorRequest request)

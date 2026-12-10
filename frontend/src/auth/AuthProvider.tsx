@@ -1,82 +1,120 @@
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
-import { setUnauthorizedHandler } from '../api/client'
+import { logout, refreshSession } from '../api/auth'
+import { setRefreshHandler } from '../api/client'
 import { getProfile } from '../api/profile'
-import type { AuthResponse, Profile } from '../api/types'
+import type { AuthResponse, AuthUser, Profile } from '../api/types'
 import { AuthContext, type AuthContextValue } from './AuthContext'
-import {
-  clearSession,
-  loadSession,
-  saveSession,
-  setAccessToken,
-  type StoredSession,
-} from './tokenStorage'
+import { setAccessToken } from './tokenStorage'
+
+interface Session {
+  user: AuthUser
+  expiresAt: string
+}
+
+/** Access tokenet fornyes så længe før det udløber. */
+const REFRESH_MARGIN_MS = 60_000
 
 /**
- * Holder styr på om brugeren er logget ind. Sessionen (JWT + bruger) gemmes i localStorage,
- * så man forbliver logget ind ved genindlæsning, indtil tokenet udløber.
+ * Holder styr på om brugeren er logget ind. Access tokenet ligger kun i hukommelsen. Refresh tokenet ligger
+ * i en HttpOnly-cookie, som bruges til at hente et nyt access token ved genindlæsning, og når det udløber.
  */
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [session, setSession] = useState<StoredSession | null>(loadSession)
+  const [session, setSession] = useState<Session | null>(null)
+  const [isLoading, setIsLoading] = useState(true)
   const [profile, setProfile] = useState<Profile | null>(null)
 
-  const signOut = useCallback(() => {
-    clearSession()
+  const signIn = useCallback((response: AuthResponse) => {
+    setAccessToken(response.accessToken)
+    setSession({ user: response.user, expiresAt: response.expiresAt })
+  }, [])
+
+  const clearSession = useCallback(() => {
     setAccessToken(null)
     setSession(null)
     setProfile(null)
   }, [])
 
-  const signIn = useCallback((response: AuthResponse) => {
-    const newSession: StoredSession = {
-      accessToken: response.accessToken,
-      expiresAt: response.expiresAt,
-      user: response.user,
+  const signOut = useCallback(() => {
+    logout().catch(() => {
+      // Cookien udløber alligevel af sig selv. Brugeren logges ud i browseren uanset hvad.
+    })
+    clearSession()
+  }, [clearSession])
+
+  /** Henter et nyt access token. Returnerer false og logger ud, hvis sessionen er udløbet. */
+  const refresh = useCallback(async () => {
+    try {
+      signIn(await refreshSession())
+      return true
+    } catch {
+      clearSession()
+      return false
     }
-    saveSession(newSession)
-    setAccessToken(newSession.accessToken)
-    setSession(newSession)
-  }, [])
+  }, [signIn, clearSession])
 
   const refreshProfile = useCallback(async () => {
     setProfile(await getProfile())
   }, [])
 
-  // Log ud hvis API'et svarer 401 på et kald med token (tokenet er udløbet eller ugyldigt)
+  // Ved indlæsning: er brugeren stadig logget ind (har en gyldig refresh-cookie)?
   useEffect(() => {
-    setUnauthorizedHandler(signOut)
-    return () => setUnauthorizedHandler(null)
-  }, [signOut])
+    let active = true
 
-  // Log automatisk ud når tokenet udløber
+    refreshSession()
+      .then((response) => active && signIn(response))
+      .catch(() => {
+        // Ingen gyldig cookie - brugeren skal logge ind
+      })
+      .finally(() => active && setIsLoading(false))
+
+    // Ryd op efter den gamle løsning, hvor sessionen lå i localStorage
+    localStorage.removeItem('levelup.session')
+
+    return () => {
+      active = false
+    }
+  }, [signIn])
+
+  // Interceptoren i api/client bruger denne til at forny tokenet, hvis et kald får 401
+  useEffect(() => {
+    setRefreshHandler(refresh)
+    return () => setRefreshHandler(null)
+  }, [refresh])
+
+  // Forny access tokenet lidt før det udløber, så kald ikke fejler undervejs
   useEffect(() => {
     if (!session) return
 
+    // Højst halvvejs, så et meget kortlivet token ikke fornyes i en løkke
     const msLeft = new Date(session.expiresAt).getTime() - Date.now()
-    const timer = window.setTimeout(signOut, Math.max(0, msLeft))
+    const delay = Math.max(msLeft - REFRESH_MARGIN_MS, msLeft / 2, 0)
+    const timer = window.setTimeout(() => void refresh(), delay)
     return () => window.clearTimeout(timer)
-  }, [session, signOut])
+  }, [session, refresh])
 
   // Hent profilen (level, XP, points) når brugeren er logget ind
+  const userId = session?.user.id
   useEffect(() => {
-    if (!session) return
+    if (userId === undefined) return
 
     getProfile()
       .then(setProfile)
       .catch(() => {
         // 401 håndteres af interceptoren, andre fejl betyder bare at profilen ikke vises endnu
       })
-  }, [session])
+  }, [userId])
 
   const value = useMemo<AuthContextValue>(
     () => ({
       user: session?.user ?? null,
       isAuthenticated: session !== null,
+      isLoading,
       profile,
       signIn,
       signOut,
       refreshProfile,
     }),
-    [session, profile, signIn, signOut, refreshProfile],
+    [session, isLoading, profile, signIn, signOut, refreshProfile],
   )
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>

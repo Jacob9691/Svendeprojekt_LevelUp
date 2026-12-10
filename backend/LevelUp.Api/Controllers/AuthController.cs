@@ -1,3 +1,4 @@
+using LevelUp.Api.Common;
 using LevelUp.Api.Dtos;
 using LevelUp.Api.Services;
 using Microsoft.AspNetCore.Authorization;
@@ -42,15 +43,73 @@ public class AuthController(IAuthService authService) : ControllerBase
     public async Task<ActionResult<LoginResponse>> Login(LoginRequest request) =>
         await authService.LoginAsync(request);
 
-    /// <summary>Trin 2: tjekker engangskoden og returnerer et JWT access token.</summary>
+    /// <summary>
+    /// Trin 2: tjekker engangskoden og returnerer et JWT access token.
+    /// Refresh tokenet lægges i en HttpOnly-cookie, som JavaScript ikke kan læse.
+    /// </summary>
     [HttpPost("login/2fa")]
     public async Task<ActionResult<AuthResponse>> VerifyTwoFactor(VerifyTwoFactorRequest request) =>
-        await authService.VerifyTwoFactorAsync(request);
+        WithRefreshCookie(await authService.VerifyTwoFactorAsync(request));
+
+    /// <summary>
+    /// Giver et nyt access token ud fra refresh-cookien og udskifter cookien med en ny.
+    /// Frontenden kalder det ved genindlæsning, og når access tokenet er ved at udløbe.
+    /// </summary>
+    [HttpPost("refresh")]
+    [DisableRateLimiting] // Kaldes ved hver sideindlæsning. Tokenet er tilfældigt og kan ikke gættes.
+    public async Task<ActionResult<AuthResponse>> Refresh()
+    {
+        try
+        {
+            return WithRefreshCookie(await authService.RefreshAsync(Request.Cookies[RefreshCookieName]));
+        }
+        catch (ApiException)
+        {
+            Response.Cookies.Delete(RefreshCookieName, RefreshCookieOptions());
+            throw;
+        }
+    }
+
+    /// <summary>Logger ud: gør refresh tokenet ugyldigt og sletter cookien.</summary>
+    [HttpPost("logout")]
+    [DisableRateLimiting]
+    public async Task<IActionResult> Logout()
+    {
+        await authService.LogoutAsync(Request.Cookies[RefreshCookieName]);
+        Response.Cookies.Delete(RefreshCookieName, RefreshCookieOptions());
+        return NoContent();
+    }
 
     /// <summary>Sender en ny engangskode til login.</summary>
     [HttpPost("login/2fa/resend")]
     public async Task<ActionResult<LoginResponse>> ResendTwoFactor(ResendTwoFactorRequest request) =>
         await authService.ResendTwoFactorAsync(request);
+
+    private const string RefreshCookieName = "levelup_refresh";
+
+    private AuthResponse WithRefreshCookie(AuthResult result)
+    {
+        Response.Cookies.Append(
+            RefreshCookieName,
+            result.RefreshToken.Token,
+            RefreshCookieOptions(result.RefreshToken.ExpiresAt));
+
+        return result.Response;
+    }
+
+    /// <summary>
+    /// HttpOnly: JavaScript kan ikke læse cookien, så den kan ikke stjæles med XSS.
+    /// SameSite=Strict: browseren sender den ikke med kald fra andre sider (CSRF).
+    /// Path: sendes kun med til /api/auth og ikke med alle andre kald.
+    /// </summary>
+    private CookieOptions RefreshCookieOptions(DateTime? expiresAt = null) => new()
+    {
+        HttpOnly = true,
+        Secure = Request.IsHttps,
+        SameSite = SameSiteMode.Strict,
+        Path = "/api/auth",
+        Expires = expiresAt,
+    };
 }
 
 public static class RateLimitPolicies

@@ -14,7 +14,7 @@ public interface IReminderDispatcher
 /// Finder opgaver, hvor tidspunktet for påmindelsen er nået, og sender dem. Kaldes hvert minut af
 /// <see cref="ReminderBackgroundService"/>.
 ///
-/// En påmindelse skal sendes, når: opgaven ikke er gennemført, start − brugerens "minutter før" er passeret,
+/// En påmindelse skal sendes, når: opgaven ikke er gennemført, start - brugerens "minutter før" er passeret,
 /// og opgaven ikke er startet endnu. Hver afsendelse gemmes i tabellen reminder, så den samme påmindelse
 /// ikke sendes to gange. Flyttes opgaven, ændres tidspunktet, og der sendes en ny.
 /// </summary>

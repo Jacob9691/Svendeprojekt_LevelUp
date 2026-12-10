@@ -49,7 +49,8 @@ builder.Services.AddCors(options =>
     options.AddPolicy(FrontendCorsPolicy, policy =>
         policy.WithOrigins("http://localhost:5173")
               .AllowAnyHeader()
-              .AllowAnyMethod());
+              .AllowAnyMethod()
+              .AllowCredentials()); // Så browseren må sende og gemme refresh-cookien
 });
 
 // Database - SQL Server. Connection string ligger i user-secrets (se README).

@@ -41,3 +41,25 @@ export async function resendTwoFactor(twoFactorToken: string): Promise<LoginResp
   const { data } = await api.post<LoginResponse>('/auth/login/2fa/resend', { twoFactorToken })
   return data
 }
+
+let refreshInFlight: Promise<AuthResponse> | null = null
+
+/**
+ * Henter et nyt access token med refresh-cookien. Kald, der sker samtidig, deler den samme request,
+ * fordi hvert refresh token kun kan bruges en gang.
+ */
+export function refreshSession(): Promise<AuthResponse> {
+  refreshInFlight ??= api
+    .post<AuthResponse>('/auth/refresh')
+    .then(({ data }) => data)
+    .finally(() => {
+      refreshInFlight = null
+    })
+
+  return refreshInFlight
+}
+
+/** Gør refresh tokenet ugyldigt og sletter cookien. */
+export async function logout(): Promise<void> {
+  await api.post('/auth/logout')
+}

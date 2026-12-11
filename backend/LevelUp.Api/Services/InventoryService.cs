@@ -31,7 +31,7 @@ public class InventoryService(AppDbContext db, ICurrentUserService currentUser) 
     {
         var item = await FindOwnItemAsync(inventoryItemId);
 
-        // Kun én genstand pr. kategori kan være udstyret ad gangen
+        // Kun en genstand pr. kategori kan være udstyret ad gangen
         var category = item.ShopItem!.Category;
         var equippedInSameCategory = await db.UserInventory
             .Where(i => i.UserId == currentUser.UserId

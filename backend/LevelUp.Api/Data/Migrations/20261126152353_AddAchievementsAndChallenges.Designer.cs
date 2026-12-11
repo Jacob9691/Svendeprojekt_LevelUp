@@ -341,7 +341,7 @@ namespace LevelUp.Api.Data.Migrations
                         new
                         {
                             Id = 3,
-                            Description = "Gør rent én gang om ugen i en måned.",
+                            Description = "Gør rent en gang om ugen i en måned.",
                             Name = "Rent hjem",
                             Repeat = "Weekly",
                             RequiredCount = 4,

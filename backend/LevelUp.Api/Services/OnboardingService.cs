@@ -2,7 +2,6 @@ using LevelUp.Api.Common;
 using LevelUp.Api.Data;
 using LevelUp.Api.Dtos;
 using LevelUp.Api.Models;
-using LevelUp.Api.Services.Reminders;
 using Microsoft.EntityFrameworkCore;
 
 namespace LevelUp.Api.Services;
@@ -56,7 +55,7 @@ public class OnboardingService(AppDbContext db, ICurrentUserService currentUser)
             }));
 
         // Opgaverne lægges ind fra i dag og de næste uger. Tidspunkter der allerede er passeret i dag springes over.
-        var now = TimeZoneInfo.ConvertTimeFromUtc(DateTime.UtcNow, ReminderNotifier.TimeZoneFor(settings));
+        var now = UserTimeZone.LocalNow(settings, DateTime.UtcNow);
         var tasks = request.Tasks.SelectMany(template => CreateSeries(user.Id, template, now, request.Weeks)).ToList();
 
         if (tasks.Count > MaxTasks)
@@ -68,7 +67,7 @@ public class OnboardingService(AppDbContext db, ICurrentUserService currentUser)
         db.Tasks.AddRange(tasks);
         user.OnboardingCompletedAt = DateTime.UtcNow;
 
-        // Én SaveChanges = én transaktion, så enten gemmes alt eller intet
+        // en SaveChanges = en transaktion, så enten gemmes alt eller intet
         await db.SaveChangesAsync();
 
         return new OnboardingResponse(tasks.Count, tasks.Count > 0 ? tasks.Min(t => t.ScheduledStart) : null);
@@ -82,7 +81,7 @@ public class OnboardingService(AppDbContext db, ICurrentUserService currentUser)
     }
 
     /// <summary>
-    /// Én opgave for hver valgt ugedag i perioden. Alle gentagelser deler et SeriesId,
+    /// en opgave for hver valgt ugedag i perioden. Alle gentagelser deler et SeriesId,
     /// så de vises med ↻ i kalenderen og kan slettes samlet ("denne og fremtidige").
     /// </summary>
     private static List<TaskItem> CreateSeries(int userId, OnboardingTaskRequest template, DateTime now, int weeks)

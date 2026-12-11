@@ -39,7 +39,7 @@ public static class SeedData
     [
         new() { Id = 1, Name = "7 dages gåtur", Description = "Gå en tur hver dag i en uge.", TaskTitle = "Gå en tur", Repeat = RecurrenceFrequency.Daily, RequiredCount = 7, RewardXp = 100, RewardCoins = 50 },
         new() { Id = 2, Name = "Læseuge", Description = "Læs 20 minutter hver hverdag i to uger.", TaskTitle = "Læs 20 minutter", Repeat = RecurrenceFrequency.Weekdays, RequiredCount = 10, RewardXp = 150, RewardCoins = 75 },
-        new() { Id = 3, Name = "Rent hjem", Description = "Gør rent én gang om ugen i en måned.", TaskTitle = "Gør rent", Repeat = RecurrenceFrequency.Weekly, RequiredCount = 4, RewardXp = 120, RewardCoins = 60 },
+        new() { Id = 3, Name = "Rent hjem", Description = "Gør rent en gang om ugen i en måned.", TaskTitle = "Gør rent", Repeat = RecurrenceFrequency.Weekly, RequiredCount = 4, RewardXp = 120, RewardCoins = 60 },
         new() { Id = 4, Name = "Morgenrutine", Description = "Lav din morgenrutine hver dag i 14 dage.", TaskTitle = "Morgenrutine", Repeat = RecurrenceFrequency.Daily, RequiredCount = 14, RewardXp = 250, RewardCoins = 120 },
     ];
 
@@ -99,7 +99,7 @@ public static class SeedData
 
     /// <summary>
     /// Opretter Mia, som er ven med demo-brugeren og har faste opgaver i denne og de næste tre uger.
-    /// Sker kun én gang - findes Mia, røres hun ikke.
+    /// Sker kun en gang - findes Mia, røres hun ikke.
     /// </summary>
     private static async Task SeedDemoFriendAsync(
         AppDbContext db, UserManager<AppUser> userManager, AppUser demoUser, string password)

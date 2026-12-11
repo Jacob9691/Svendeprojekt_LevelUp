@@ -2,7 +2,7 @@ namespace LevelUp.Api.Models;
 
 /// <summary>
 /// Et venskab mellem to brugere. Oprettes som en anmodning (Pending) fra Requester til Addressee og
-/// bliver Accepted, når modtageren siger ja. Der findes højst én række pr. par, uanset retning.
+/// bliver Accepted, når modtageren siger ja. Der findes højst en række pr. par, uanset retning.
 /// </summary>
 public class Friendship
 {

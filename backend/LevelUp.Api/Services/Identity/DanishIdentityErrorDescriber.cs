@@ -18,16 +18,16 @@ public class DanishIdentityErrorDescriber : IdentityErrorDescriber
         new() { Code = nameof(PasswordTooShort), Description = $"Adgangskoden skal være mindst {length} tegn." };
 
     public override IdentityError PasswordRequiresDigit() =>
-        new() { Code = nameof(PasswordRequiresDigit), Description = "Adgangskoden skal indeholde mindst ét tal." };
+        new() { Code = nameof(PasswordRequiresDigit), Description = "Adgangskoden skal indeholde mindst et tal." };
 
     public override IdentityError PasswordRequiresLower() =>
-        new() { Code = nameof(PasswordRequiresLower), Description = "Adgangskoden skal indeholde mindst ét lille bogstav." };
+        new() { Code = nameof(PasswordRequiresLower), Description = "Adgangskoden skal indeholde mindst et lille bogstav." };
 
     public override IdentityError PasswordRequiresUpper() =>
-        new() { Code = nameof(PasswordRequiresUpper), Description = "Adgangskoden skal indeholde mindst ét stort bogstav." };
+        new() { Code = nameof(PasswordRequiresUpper), Description = "Adgangskoden skal indeholde mindst et stort bogstav." };
 
     public override IdentityError PasswordRequiresNonAlphanumeric() =>
-        new() { Code = nameof(PasswordRequiresNonAlphanumeric), Description = "Adgangskoden skal indeholde mindst ét specialtegn." };
+        new() { Code = nameof(PasswordRequiresNonAlphanumeric), Description = "Adgangskoden skal indeholde mindst et specialtegn." };
 
     public override IdentityError InvalidToken() =>
         new() { Code = nameof(InvalidToken), Description = "Koden er forkert eller udløbet." };

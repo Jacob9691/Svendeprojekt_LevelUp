@@ -26,7 +26,7 @@ public record TaskDto(
         task.SeriesId);
 }
 
-/// <summary>Redigering af én opgave (også hvis den er del af en serie).</summary>
+/// <summary>Redigering af en opgave (også hvis den er del af en serie).</summary>
 public class SaveTaskRequest : IValidatableObject
 {
     [Display(Name = "Titel")]
@@ -57,7 +57,7 @@ public class SaveTaskRequest : IValidatableObject
 /// <summary>Oprettelse af en opgave - eventuelt som en gentagende serie.</summary>
 public class CreateTaskRequest : SaveTaskRequest
 {
-    /// <summary>Hvor ofte opgaven gentages. Null = kun én gang.</summary>
+    /// <summary>Hvor ofte opgaven gentages. Null = kun en gang.</summary>
     public RecurrenceFrequency? Repeat { get; init; }
 
     /// <summary>Sidste dato en gentagelse må ligge på (medtaget). Krævet når Repeat er sat.</summary>

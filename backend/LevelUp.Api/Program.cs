@@ -64,15 +64,8 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 // Identity, JWT, e-mail/SMS og rate limiting - se Common/AuthSetup.cs
 builder.Services.AddLevelUpAuth(builder.Configuration);
 
-// Services
-builder.Services.AddScoped<ITaskService, TaskService>();
-builder.Services.AddScoped<IShopService, ShopService>();
-builder.Services.AddScoped<IInventoryService, InventoryService>();
-builder.Services.AddScoped<IProfileService, ProfileService>();
-builder.Services.AddScoped<IAchievementService, AchievementService>();
-builder.Services.AddScoped<IChallengeService, ChallengeService>();
-builder.Services.AddScoped<IOnboardingService, OnboardingService>();
-builder.Services.AddScoped<IFriendService, FriendService>();
+// Opgaver, belønninger, shop, venner osv. - se Common/ServiceSetup.cs
+builder.Services.AddLevelUpServices();
 
 // Påmindelser: baggrundstjenesten tjekker hvert minut og sender e-mail/SMS - se Services/Reminders
 builder.Services.AddOptions<ReminderOptions>()

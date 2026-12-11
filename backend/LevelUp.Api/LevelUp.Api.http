@@ -58,11 +58,11 @@ Content-Type: application/json
 GET {{host}}/tasks
 Authorization: Bearer {{token}}
 
-### Hent opgaver for én uge
+### Hent opgaver for en uge
 GET {{host}}/tasks?from=2026-11-23&to=2026-11-30
 Authorization: Bearer {{token}}
 
-### Hent én opgave
+### Hent en opgave
 GET {{host}}/tasks/1
 Authorization: Bearer {{token}}
 

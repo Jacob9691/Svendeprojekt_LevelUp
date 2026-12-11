@@ -43,14 +43,7 @@ public abstract class TestBase : IDisposable
         var databaseName = Guid.NewGuid().ToString();
         services.AddDbContext<AppDbContext>(o => o.UseInMemoryDatabase(databaseName));
         services.AddLevelUpAuth(config);
-
-        services.AddScoped<ITaskService, TaskService>();
-        services.AddScoped<IShopService, ShopService>();
-        services.AddScoped<IInventoryService, InventoryService>();
-        services.AddScoped<IProfileService, ProfileService>();
-        services.AddScoped<IAchievementService, AchievementService>();
-        services.AddScoped<IChallengeService, ChallengeService>();
-        services.AddScoped<IFriendService, FriendService>();
+        services.AddLevelUpServices();
 
         // Erstatter den rigtige bruger fra JWT-tokenet og afsendelsen af e-mail/SMS
         services.AddSingleton<ICurrentUserService>(CurrentUser);
@@ -64,7 +57,7 @@ public abstract class TestBase : IDisposable
 
     protected T Get<T>() where T : notnull => _scope.ServiceProvider.GetRequiredService<T>();
 
-    /// <summary>Opretter en bekræftet bruger med adgangskoden <see cref="Password"/>.</summary>
+    /// <summary>Opretter en bekræftet bruger med adgangskoden Password.</summary>
     protected async Task<AppUser> CreateUserAsync(string email, string name, bool emailConfirmed = true, int coins = 0)
     {
         var user = new AppUser

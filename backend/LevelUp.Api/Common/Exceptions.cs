@@ -2,7 +2,7 @@ namespace LevelUp.Api.Common;
 
 /// <summary>
 /// Basisklasse for fejl der skal sendes til klienten som ProblemDetails.
-/// <see cref="Code"/> er en fast tekst frontenden kan reagere på, f.eks. "accountNotConfirmed".
+/// Code er en fast tekst frontenden kan reagere på, f.eks. "accountNotConfirmed".
 /// </summary>
 public abstract class ApiException(int statusCode, string title, string message, string? code = null)
     : Exception(message)

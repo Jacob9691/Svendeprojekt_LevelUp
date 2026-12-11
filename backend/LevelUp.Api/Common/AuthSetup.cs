@@ -101,7 +101,8 @@ public static class AuthSetup
         services.AddScoped<ICurrentUserService, CurrentUserService>();
         services.AddSingleton<IJwtTokenService, JwtTokenService>();
         services.AddScoped<IRefreshTokenService, RefreshTokenService>();
-        services.AddScoped<IAuthService, AuthService>();
+        services.AddScoped<IRegistrationService, RegistrationService>();
+        services.AddScoped<ILoginService, LoginService>();
 
         services.AddTransient<IEmailSender, SmtpEmailSender>();
         // Der er ingen rigtig SMS-udbyder. Under udvikling sendes SMS'er til Mailpit, ellers skrives de i loggen.

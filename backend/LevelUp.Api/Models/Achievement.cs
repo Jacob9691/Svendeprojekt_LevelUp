@@ -2,7 +2,7 @@ namespace LevelUp.Api.Models;
 
 /// <summary>
 /// Et mål brugeren kan nå, f.eks. "Nå level 10". Låses op automatisk, når brugerens tal
-/// for <see cref="Type"/> når <see cref="RequiredCount"/>.
+/// for Type når RequiredCount.
 /// </summary>
 public class Achievement
 {

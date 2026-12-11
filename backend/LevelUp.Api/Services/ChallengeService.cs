@@ -15,15 +15,10 @@ public interface IChallengeService
 
     /// <summary>Opgiver en aktiv udfordring. Ikke-gennemførte opgaver fjernes fra kalenderen.</summary>
     Task AbandonAsync(int challengeId);
-
-    /// <summary>
-    /// Kaldes når en opgave er gennemført. Tæller udfordringen op, hvis opgaven hører til en,
-    /// og giver bonus, når den er færdig. Gemmer ikke - kalderen kalder SaveChanges.
-    /// </summary>
-    Task<ChallengeProgressDto?> RegisterCompletionAsync(TaskItem task, AppUser user);
 }
 
-public class ChallengeService(AppDbContext db, ICurrentUserService currentUser) : IChallengeService
+public class ChallengeService(AppDbContext db, ICurrentUserService currentUser, ITaskDeletionService taskDeletion)
+    : IChallengeService
 {
     public async Task<List<ChallengeDto>> GetChallengesAsync()
     {
@@ -106,57 +101,10 @@ public class ChallengeService(AppDbContext db, ICurrentUserService currentUser) 
             .Select(t => t.Id)
             .ToListAsync();
 
-        await TaskService.DeleteTasksAsync(db, pendingIds);
+        await taskDeletion.DeleteAsync(pendingIds);
 
         db.UserChallenges.Remove(userChallenge);
         await db.SaveChangesAsync();
-    }
-
-    public async Task<ChallengeProgressDto?> RegisterCompletionAsync(TaskItem task, AppUser user)
-    {
-        if (task.SeriesId is null)
-        {
-            return null;
-        }
-
-        var userChallenge = await db.UserChallenges
-            .Include(uc => uc.Challenge)
-            .SingleOrDefaultAsync(uc => uc.UserId == user.Id
-                                        && uc.SeriesId == task.SeriesId
-                                        && uc.CompletedAt == null);
-
-        if (userChallenge is null)
-        {
-            return null;
-        }
-
-        var challenge = userChallenge.Challenge!;
-        userChallenge.Progress++;
-
-        var completed = userChallenge.Progress >= challenge.RequiredCount;
-
-        if (completed)
-        {
-            userChallenge.CompletedAt = DateTime.UtcNow;
-            user.TotalXp += challenge.RewardXp;
-            user.CoinBalance += challenge.RewardCoins;
-
-            db.PointTransactions.Add(new PointTransaction
-            {
-                UserId = user.Id,
-                Amount = challenge.RewardCoins,
-                Type = PointTransactionType.ChallengeReward,
-            });
-        }
-
-        return new ChallengeProgressDto(
-            challenge.Id,
-            challenge.Name,
-            userChallenge.Progress,
-            challenge.RequiredCount,
-            completed,
-            challenge.RewardXp,
-            challenge.RewardCoins);
     }
 
     private static ChallengeDto ToDto(Challenge challenge, UserChallenge? userChallenge) => new(

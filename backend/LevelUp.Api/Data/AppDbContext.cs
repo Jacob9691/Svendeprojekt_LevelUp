@@ -127,7 +127,7 @@ public partial class AppDbContext(DbContextOptions<AppDbContext> options)
                 .WithMany(u => u.Inventory)
                 .HasForeignKey(i => i.UserId);
 
-            // En bruger kan kun eje den samme genstand én gang
+            // En bruger kan kun eje den samme genstand en gang
             inventory.HasIndex(i => new { i.UserId, i.ShopItemId }).IsUnique();
         });
 
@@ -164,7 +164,7 @@ public partial class AppDbContext(DbContextOptions<AppDbContext> options)
                 .WithMany(u => u.Achievements)
                 .HasForeignKey(a => a.UserId);
 
-            // Et achievement kan kun låses op én gang pr. bruger
+            // Et achievement kan kun låses op en gang pr. bruger
             userAchievement.HasIndex(a => new { a.UserId, a.AchievementId }).IsUnique();
         });
 
@@ -187,7 +187,7 @@ public partial class AppDbContext(DbContextOptions<AppDbContext> options)
                 .WithMany(u => u.Challenges)
                 .HasForeignKey(c => c.UserId);
 
-            // En udfordring kan kun tages én gang pr. bruger
+            // En udfordring kan kun tages en gang pr. bruger
             userChallenge.HasIndex(c => new { c.UserId, c.ChallengeId }).IsUnique();
             userChallenge.HasIndex(c => new { c.UserId, c.SeriesId });
         });
@@ -207,7 +207,7 @@ public partial class AppDbContext(DbContextOptions<AppDbContext> options)
                 .HasForeignKey(f => f.AddresseeId)
                 .OnDelete(DeleteBehavior.Restrict);
 
-            // Ét venskab pr. par. Den omvendte retning tjekkes i FriendService
+            // et venskab pr. par. Den omvendte retning tjekkes i FriendService
             friendship.HasIndex(f => new { f.RequesterId, f.AddresseeId }).IsUnique();
             friendship.HasIndex(f => f.AddresseeId);
         });

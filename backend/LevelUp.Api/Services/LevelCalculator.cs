@@ -24,10 +24,3 @@ public static class LevelCalculator
         return new LevelInfo(level, remaining, XpPerLevelStep * level);
     }
 }
-
-/// <summary>Belønning for at gennemføre en opgave.</summary>
-public static class Rewards
-{
-    public const int TaskXp = 20;
-    public const int TaskPoints = 10;
-}

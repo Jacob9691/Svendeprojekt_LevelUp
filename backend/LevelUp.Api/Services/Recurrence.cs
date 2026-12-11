@@ -32,7 +32,7 @@ public static class Recurrence
         return result;
     }
 
-    /// <summary>De første <paramref name="count"/> starttidspunkter - bruges af udfordringer.</summary>
+    /// <summary>De første count starttidspunkter - bruges af udfordringer.</summary>
     public static List<DateTime> Count(DateTime start, RecurrenceFrequency frequency, int count) =>
         Generate(start, frequency).Take(Math.Min(count, MaxOccurrences)).ToList();
 

@@ -12,7 +12,7 @@ public interface IReminderDispatcher
 
 /// <summary>
 /// Finder opgaver, hvor tidspunktet for påmindelsen er nået, og sender dem. Kaldes hvert minut af
-/// <see cref="ReminderBackgroundService"/>.
+/// ReminderBackgroundService.
 ///
 /// En påmindelse skal sendes, når: opgaven ikke er gennemført, start - brugerens "minutter før" er passeret,
 /// og opgaven ikke er startet endnu. Hver afsendelse gemmes i tabellen reminder, så den samme påmindelse
@@ -57,7 +57,7 @@ public class ReminderDispatcher(AppDbContext db, IReminderNotifier notifier, ILo
 
         foreach (var (task, settings, user) in candidates.Select(c => (c.Task, c.Settings, c.User)))
         {
-            var now = TimeZoneInfo.ConvertTimeFromUtc(utcNow, ReminderNotifier.TimeZoneFor(settings));
+            var now = UserTimeZone.LocalNow(settings, utcNow);
             var remindAt = task.ScheduledStart.AddMinutes(-settings.ReminderMinutesBefore);
 
             if (remindAt > now || task.ScheduledStart <= now)
@@ -65,7 +65,7 @@ public class ReminderDispatcher(AppDbContext db, IReminderNotifier notifier, ILo
                 continue; // For tidligt, eller opgaven er allerede startet
             }
 
-            foreach (var channel in ReminderNotifier.ChannelsFor(user, settings))
+            foreach (var channel in ReminderChannels.For(user, settings))
             {
                 if (alreadySent.Contains((task.Id, channel, remindAt)))
                 {

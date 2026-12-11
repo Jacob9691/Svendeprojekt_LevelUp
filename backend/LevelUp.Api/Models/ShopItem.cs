@@ -7,6 +7,6 @@ public class ShopItem
     public string? Description { get; set; }
     public int Price { get; set; }
 
-    /// <summary>F.eks. "Hat", "Outfit" eller "Accessory". Kun én genstand pr. kategori kan være udstyret.</summary>
+    /// <summary>F.eks. "Hat", "Outfit" eller "Accessory". Kun en genstand pr. kategori kan være udstyret.</summary>
     public required string Category { get; set; }
 }

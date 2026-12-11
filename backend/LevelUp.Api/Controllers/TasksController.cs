@@ -8,7 +8,7 @@ namespace LevelUp.Api.Controllers;
 [Route("api/tasks")]
 public class TasksController(ITaskService taskService) : ControllerBase
 {
-    /// <summary>Henter brugerens opgaver. Brug from/to til at hente én uge ad gangen.</summary>
+    /// <summary>Henter brugerens opgaver. Brug from/to til at hente en uge ad gangen.</summary>
     [HttpGet]
     public async Task<ActionResult<List<TaskDto>>> GetTasks([FromQuery] DateTime? from, [FromQuery] DateTime? to) =>
         await taskService.GetTasksAsync(from, to);
@@ -18,7 +18,7 @@ public class TasksController(ITaskService taskService) : ControllerBase
         await taskService.GetTaskAsync(id);
 
     /// <summary>
-    /// Opretter en opgave. Med "repeat" og "repeatUntil" oprettes én opgave pr. gentagelse i en serie,
+    /// Opretter en opgave. Med "repeat" og "repeatUntil" oprettes en opgave pr. gentagelse i en serie,
     /// og den første returneres.
     /// </summary>
     [HttpPost]
@@ -28,7 +28,7 @@ public class TasksController(ITaskService taskService) : ControllerBase
         return CreatedAtAction(nameof(GetTask), new { id = task.Id }, task);
     }
 
-    /// <summary>Redigerer én opgave - også hvis den er del af en serie.</summary>
+    /// <summary>Redigerer en opgave - også hvis den er del af en serie.</summary>
     [HttpPut("{id:int}")]
     public async Task<ActionResult<TaskDto>> UpdateTask(int id, SaveTaskRequest request) =>
         await taskService.UpdateTaskAsync(id, request);

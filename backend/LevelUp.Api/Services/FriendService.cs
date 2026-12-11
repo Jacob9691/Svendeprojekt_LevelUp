@@ -32,7 +32,7 @@ public interface IFriendService
 
 public class FriendService(AppDbContext db, ICurrentUserService currentUser) : IFriendService
 {
-    /// <summary>Hvor mange venners ugeplaner der kan hentes på én gang.</summary>
+    /// <summary>Hvor mange venners ugeplaner der kan hentes på en gang.</summary>
     public const int MaxFriendsPerRequest = 20;
 
     /// <summary>Længste periode der kan hentes - lidt over en måned, så både uge- og dagsvisning kan bruge det.</summary>
@@ -210,7 +210,7 @@ public class FriendService(AppDbContext db, ICurrentUserService currentUser) : I
 
         if (userIds.Count > MaxFriendsPerRequest)
         {
-            throw new RequestValidationException("userIds", $"Du kan højst se {MaxFriendsPerRequest} venners ugeplaner på én gang.");
+            throw new RequestValidationException("userIds", $"Du kan højst se {MaxFriendsPerRequest} venners ugeplaner på en gang.");
         }
     }
 

@@ -90,7 +90,7 @@ namespace LevelUp.Api.Data.Migrations
                 {
                     { 1, "Gå en tur hver dag i en uge.", null, "7 dages gåtur", "Daily", 7, 50, 100, "Gå en tur" },
                     { 2, "Læs 20 minutter hver hverdag i to uger.", null, "Læseuge", "Weekdays", 10, 75, 150, "Læs 20 minutter" },
-                    { 3, "Gør rent én gang om ugen i en måned.", null, "Rent hjem", "Weekly", 4, 60, 120, "Gør rent" },
+                    { 3, "Gør rent en gang om ugen i en måned.", null, "Rent hjem", "Weekly", 4, 60, 120, "Gør rent" },
                     { 4, "Lav din morgenrutine hver dag i 14 dage.", null, "Morgenrutine", "Daily", 14, 120, 250, "Morgenrutine" }
                 });
 

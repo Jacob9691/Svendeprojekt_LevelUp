@@ -16,8 +16,8 @@ public interface IRefreshTokenService
     Task<IssuedRefreshToken> CreateAsync(int userId);
 
     /// <summary>
-    /// Bruger tokenet og erstatter det med et nyt (rotation). Hvert token kan kun bruges én gang.
-    /// Kaster <see cref="AuthenticationFailedException"/>, hvis tokenet ikke er gyldigt.
+    /// Bruger tokenet og erstatter det med et nyt (rotation). Hvert token kan kun bruges en gang.
+    /// Kaster AuthenticationFailedException, hvis tokenet ikke er gyldigt.
     /// </summary>
     Task<(AppUser User, IssuedRefreshToken Token)> RotateAsync(string? token);
 

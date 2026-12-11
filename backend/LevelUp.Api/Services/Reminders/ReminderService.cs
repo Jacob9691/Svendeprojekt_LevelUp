@@ -46,7 +46,7 @@ public class ReminderService(
         var settings = await db.UserSettings.SingleOrDefaultAsync(s => s.UserId == user.Id)
             ?? new UserSettings { UserId = user.Id };
 
-        var channels = ReminderNotifier.ChannelsFor(user, settings);
+        var channels = ReminderChannels.For(user, settings);
         if (channels.Count == 0)
         {
             throw new BusinessRuleException(
@@ -54,7 +54,7 @@ public class ReminderService(
         }
 
         var utcNow = DateTime.UtcNow;
-        var now = TimeZoneInfo.ConvertTimeFromUtc(utcNow, ReminderNotifier.TimeZoneFor(settings));
+        var now = UserTimeZone.LocalNow(settings, utcNow);
 
         // Brug brugerens næste opgave, så testen ligner en rigtig påmindelse. Ellers en opdigtet opgave.
         var nextTask = await db.Tasks

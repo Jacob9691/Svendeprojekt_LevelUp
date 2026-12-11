@@ -10,11 +10,11 @@ public interface ITaskService
 {
     Task<List<TaskDto>> GetTasksAsync(DateTime? from, DateTime? to);
     Task<TaskDto> GetTaskAsync(int id);
-    /// <summary>Opretter opgaven - eller én opgave pr. gentagelse. Returnerer den første.</summary>
+    /// <summary>Opretter opgaven - eller en opgave pr. gentagelse. Returnerer den første.</summary>
     Task<TaskDto> CreateTaskAsync(CreateTaskRequest request);
     Task<TaskDto> UpdateTaskAsync(int id, SaveTaskRequest request);
     /// <summary>
-    /// Sletter opgaven. Er includeFollowing sand, slettes også senere, ikke-gennemførte opgaver i samme serie.
+    /// Sletter opgaven. Er includeFollowing true, slettes også senere, ikke-gennemførte opgaver i samme serie.
     /// </summary>
     Task DeleteTaskAsync(int id, bool includeFollowing = false);
     Task<CompleteTaskResponse> CompleteTaskAsync(int id);
@@ -23,7 +23,9 @@ public interface ITaskService
 public class TaskService(
     AppDbContext db,
     ICurrentUserService currentUser,
-    IChallengeService challengeService,
+    ITaskDeletionService taskDeletion,
+    IRewardService rewardService,
+    IChallengeProgressService challengeProgress,
     IAchievementService achievementService) : ITaskService
 {
     public async Task<List<TaskDto>> GetTasksAsync(DateTime? from, DateTime? to)
@@ -108,44 +110,14 @@ public class TaskService(
                 .ToListAsync());
         }
 
-        await DeleteTasksAsync(db, ids);
-    }
-
-    /// <summary>
-    /// Sletter opgaverne i én transaktion. Bruges også når en udfordring opgives.
-    /// Kalderen skal have tjekket at opgaverne tilhører brugeren.
-    /// </summary>
-    public static async Task DeleteTasksAsync(AppDbContext db, List<int> ids)
-    {
-        if (ids.Count == 0)
-        {
-            return;
-        }
-
-        await using var transaction = await db.Database.BeginTransactionAsync();
-
-        // Point-historikken bevares, men mister referencen til opgaven
-        await db.PointTransactions
-            .Where(t => t.TaskId != null && ids.Contains(t.TaskId.Value))
-            .ExecuteUpdateAsync(s => s.SetProperty(t => t.TaskId, (int?)null));
-
-        // Påmindelser for en slettet opgave giver ikke mening
-        await db.Reminders
-            .Where(r => r.TaskId != null && ids.Contains(r.TaskId.Value))
-            .ExecuteDeleteAsync();
-
-        await db.Tasks
-            .Where(t => ids.Contains(t.Id))
-            .ExecuteDeleteAsync();
-
-        await transaction.CommitAsync();
+        await taskDeletion.DeleteAsync(ids);
     }
 
     public async Task<CompleteTaskResponse> CompleteTaskAsync(int id)
     {
         var task = await FindOwnTaskAsync(id);
 
-        // Belønning gives kun én gang pr. opgave
+        // Belønning gives kun en gang pr. opgave
         if (task.Status == TaskItemStatus.Completed)
         {
             throw new BusinessRuleException("Opgaven er allerede gennemført og belønnet.");
@@ -157,19 +129,10 @@ public class TaskService(
         task.Status = TaskItemStatus.Completed;
         task.CompletedAt = DateTime.UtcNow;
 
-        user.TotalXp += Rewards.TaskXp;
-        user.CoinBalance += Rewards.TaskPoints;
-
-        db.PointTransactions.Add(new PointTransaction
-        {
-            UserId = user.Id,
-            TaskId = task.Id,
-            Amount = Rewards.TaskPoints,
-            Type = PointTransactionType.TaskReward,
-        });
+        var reward = rewardService.GrantTaskReward(user, task);
 
         // Tæller udfordringen op (og giver bonus, hvis den bliver færdig) i samme SaveChanges
-        var challenge = await challengeService.RegisterCompletionAsync(task, user);
+        var challenge = await challengeProgress.RegisterCompletionAsync(task, user);
 
         await db.SaveChangesAsync();
 
@@ -179,8 +142,8 @@ public class TaskService(
 
         return new CompleteTaskResponse(
             TaskDto.FromEntity(task),
-            Rewards.TaskXp,
-            Rewards.TaskPoints,
+            reward.Xp,
+            reward.Coins,
             user.TotalXp,
             user.CoinBalance,
             levelAfter,

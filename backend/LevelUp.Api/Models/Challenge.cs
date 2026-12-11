@@ -2,7 +2,7 @@ namespace LevelUp.Api.Models;
 
 /// <summary>
 /// En udfordring brugeren kan starte, f.eks. "Gå en tur hver dag i 7 dage".
-/// Når den startes, lægges <see cref="RequiredCount"/> opgaver i kalenderen som en serie.
+/// Når den startes, lægges RequiredCount opgaver i kalenderen som en serie.
 /// </summary>
 public class Challenge
 {

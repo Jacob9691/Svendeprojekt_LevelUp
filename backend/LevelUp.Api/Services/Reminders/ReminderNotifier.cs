@@ -7,7 +7,7 @@ namespace LevelUp.Api.Services.Reminders;
 
 public interface IReminderNotifier
 {
-    /// <summary>Sender påmindelsen om opgaven via én kanal. Kaster en exception, hvis den ikke kan sendes.</summary>
+    /// <summary>Sender påmindelsen om opgaven via en kanal. Kaster en exception, hvis den ikke kan sendes.</summary>
     Task SendAsync(AppUser user, ReminderChannel channel, string taskTitle, DateTime start, DateTime now,
         bool isTest = false, CancellationToken cancellationToken = default);
 }
@@ -35,29 +35,4 @@ public class ReminderNotifier(IEmailSender emailSender, ISmsSender smsSender, IO
         return emailSender.SendAsync(user.Email!, isTest ? $"[Test] {subject}" : subject,
             ReminderMessages.EmailBody(text, weekPlanUrl), cancellationToken);
     }
-
-    /// <summary>
-    /// De kanaler brugeren vil have påmindelser på og kan modtage dem på: e-mail kræver en bekræftet
-    /// e-mail, SMS et bekræftet telefonnummer.
-    /// </summary>
-    public static List<ReminderChannel> ChannelsFor(AppUser user, UserSettings settings)
-    {
-        var channels = new List<ReminderChannel>();
-
-        if (settings.EmailEnabled && user.EmailConfirmed && !string.IsNullOrEmpty(user.Email))
-        {
-            channels.Add(ReminderChannel.Email);
-        }
-
-        if (settings.SmsEnabled && user.PhoneNumberConfirmed && !string.IsNullOrEmpty(user.PhoneNumber))
-        {
-            channels.Add(ReminderChannel.Sms);
-        }
-
-        return channels;
-    }
-
-    /// <summary>Brugerens tidszone, så "nu" kan sammenlignes med opgavernes lokale tidspunkter.</summary>
-    public static TimeZoneInfo TimeZoneFor(UserSettings settings) =>
-        TimeZoneInfo.TryFindSystemTimeZoneById(settings.TimeZone, out var timeZone) ? timeZone : TimeZoneInfo.Local;
 }

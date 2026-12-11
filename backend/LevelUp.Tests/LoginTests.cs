@@ -10,7 +10,7 @@ public class LoginTests : TestBase
     public async Task ValidPasswordAndCode_ReturnsToken()
     {
         await CreateUserAsync("test1@test.dk", "Test1");
-        var auth = Get<IAuthService>();
+        var auth = Get<ILoginService>();
 
         var login = await auth.LoginAsync(new LoginRequest { Email = "test1@test.dk", Password = Password });
         var result = await auth.VerifyTwoFactorAsync(new VerifyTwoFactorRequest
@@ -30,14 +30,14 @@ public class LoginTests : TestBase
         await CreateUserAsync("test1@test.dk", "Test1");
 
         await Assert.ThrowsAsync<AuthenticationFailedException>(() =>
-            Get<IAuthService>().LoginAsync(new LoginRequest { Email = "test1@test.dk", Password = "Forkert123" }));
+            Get<ILoginService>().LoginAsync(new LoginRequest { Email = "test1@test.dk", Password = "Forkert123" }));
     }
 
     [Fact]
     public async Task RefreshToken_GivesNewTokens_AndCanOnlyBeUsedOnce()
     {
         var first = await LogInWithCodeAsync();
-        var auth = Get<IAuthService>();
+        var auth = Get<ILoginService>();
 
         var refreshed = await auth.RefreshAsync(first.RefreshToken.Token);
 
@@ -50,7 +50,7 @@ public class LoginTests : TestBase
     public async Task ReusedRefreshToken_LogsOutAllSessions()
     {
         var first = await LogInWithCodeAsync();
-        var auth = Get<IAuthService>();
+        var auth = Get<ILoginService>();
         var second = await auth.RefreshAsync(first.RefreshToken.Token);
 
         // Lader som om det første token blev brugt for et minut siden, og nu sendes igen (fx stjålet)
@@ -66,7 +66,7 @@ public class LoginTests : TestBase
     public async Task Logout_MakesRefreshTokenInvalid()
     {
         var login = await LogInWithCodeAsync();
-        var auth = Get<IAuthService>();
+        var auth = Get<ILoginService>();
 
         await auth.LogoutAsync(login.RefreshToken.Token);
 
@@ -76,7 +76,7 @@ public class LoginTests : TestBase
     private async Task<AuthResult> LogInWithCodeAsync()
     {
         await CreateUserAsync("test1@test.dk", "Test1");
-        var auth = Get<IAuthService>();
+        var auth = Get<ILoginService>();
         var login = await auth.LoginAsync(new LoginRequest { Email = "test1@test.dk", Password = Password });
 
         return await auth.VerifyTwoFactorAsync(new VerifyTwoFactorRequest

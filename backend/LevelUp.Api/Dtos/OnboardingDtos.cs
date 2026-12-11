@@ -4,7 +4,7 @@ namespace LevelUp.Api.Dtos;
 
 /// <summary>
 /// Det brugeren har valgt i onboarding: hvornår de har tid, hvilke opgaver de vil have i ugeplanen,
-/// og hvordan de vil mindes om dem. Opgaverne lægges i kalenderen for de næste <see cref="Weeks"/> uger.
+/// og hvordan de vil mindes om dem. Opgaverne lægges i kalenderen for de næste Weeks uger.
 /// </summary>
 public class OnboardingRequest : IValidatableObject
 {
@@ -48,8 +48,8 @@ public class OnboardingRequest : IValidatableObject
             if (task.Days.Count == 0)
             {
                 var message = string.IsNullOrWhiteSpace(task.Title)
-                    ? "Vælg mindst én dag."
-                    : $"Vælg mindst én dag til \"{task.Title.Trim()}\".";
+                    ? "Vælg mindst en dag."
+                    : $"Vælg mindst en dag til \"{task.Title.Trim()}\".";
                 yield return new ValidationResult(message, [$"{field}.{nameof(task.Days)}"]);
             }
 

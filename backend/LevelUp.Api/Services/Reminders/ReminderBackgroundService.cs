@@ -5,7 +5,7 @@ namespace LevelUp.Api.Services.Reminders;
 
 /// <summary>
 /// Kører i baggrunden, så længe API'et kører, og tjekker hvert minut (Reminders:IntervalSeconds)
-/// om der er påmindelser, der skal sendes. Selve arbejdet ligger i <see cref="ReminderDispatcher"/>.
+/// om der er påmindelser, der skal sendes. Selve arbejdet ligger i ReminderDispatcher.
 /// </summary>
 public class ReminderBackgroundService(
     IServiceScopeFactory scopeFactory,
